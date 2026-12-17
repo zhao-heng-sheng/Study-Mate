@@ -1,5 +1,2 @@
-// 答疑预设也可以单独加载，不能依赖主插件提前注册 TS 加载钩子。
-import './typescript-runtime.mjs';
-
-const { inject, apply } = await import('../lib/tools/qa-preset.ts');
-export { inject, apply };
+// 答疑预设也可以单独加载：直接指向预编译的 JS，不在运行期做 TypeScript 类型擦除。
+export { inject, apply } from '../lib/tools/qa-preset.js';

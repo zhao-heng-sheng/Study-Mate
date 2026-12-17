@@ -270,7 +270,7 @@ test('npm publication waiting tolerates delayed registry visibility and reports 
 
 // 正式包里的客户端产物：exports["./client"] → dist/client.js，旁边是它的第三方许可全文。
 const tarballFiles = ['package.json', 'README.md', 'cordis.patch.yml', CLIENT_ENTRY, CLIENT_CHUNK, CLIENT_NOTICES,
-  'bin/dsh-plugin.ts', 'bin/studymate.mjs', 'bin/skill-compat.mjs',
+  'bin/dsh-plugin.ts', 'bin/dsh-plugin.js', 'bin/studymate.mjs', 'bin/skill-compat.mjs',
   'bin/openai-plugin.mjs', 'bin/openai-skill-compat.mjs', 'bin/openai-interaction.mjs', 'bin/openai-skill-ui.mjs',
   'locale/en.json', 'locale/zh.json', 'docs/images/icon.png',
   'openai/studymate/scripts/interaction_state.mjs', 'openai/studymate/skills/learning-system/references/codex-interaction.md',
@@ -321,7 +321,7 @@ test('tarball inspection rejects personal workspace, credentials and incomplete 
   // #197：lab 骨架的代表文件丢了要被认出来（前缀检查抓不住「templates/ 里还有别的文件」）
   assert.throws(() => validatePack({ ...pack, files: pack.files.filter(file => file.path !== 'templates/lab/0000-示例/check.sh') }),
     error => error.message === 'npm tarball is missing templates/lab/0000-示例/check.sh.');
-  for (const required of ['cordis.patch.yml', 'bin/dsh-plugin.ts']) {
+  for (const required of ['cordis.patch.yml', 'bin/dsh-plugin.ts', 'bin/dsh-plugin.js']) {
     assert.throws(() => validatePack({ ...pack, files: pack.files.filter(file => file.path !== required) }),
       error => error.message === `npm tarball is missing ${required}.`);
   }

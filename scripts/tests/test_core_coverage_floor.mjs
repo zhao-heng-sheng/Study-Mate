@@ -79,7 +79,7 @@ const FLOORS = [
   },
   {
     label: `整个纯函数域（lib/core/**，自动发现 ${CORE_MODULES.length} 个模块 / ${CORE_SUITES.length} 条套件）`,
-    include: 'lib/core/**',
+    include: 'lib/core/**/*.ts',
     suites: CORE_SUITES,
     lines: 95,
     branches: 87,
@@ -87,8 +87,13 @@ const FLOORS = [
   },
 ];
 
-/** `include` 只用了两种形状：单个文件、`<目录>/**`。别的一律不支持——不支持才好核对。 */
+/** `include` 只支持三种形状：单个文件、目录递归匹配、目录下递归的 .ts 匹配。
+ * 最后一类只统计 TypeScript 源文件，排除 build:host 生成的同名 .js（它们不该进源码覆盖率分母）。 */
 function matchesInclude(file, include) {
+  if (include.endsWith('/**/*.ts')) {
+    const prefix = include.slice(0, -'/**/*.ts'.length);
+    return file.startsWith(prefix) && file.endsWith('.ts');
+  }
   return include.endsWith('/**') ? file.startsWith(include.slice(0, -2)) : file === include;
 }
 

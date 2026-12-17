@@ -8,13 +8,12 @@ import { moveIntoPlace } from './fs-swap.mjs';
 import { removeTreeSync } from '../lib/fs-remove.mjs';
 import { adaptSkill } from './skill-compat.mjs';
 import { buildOpenAiPlugin } from './openai-plugin.mjs';
-import { buildAntigravityPlugin } from './antigravity-plugin.mjs';
 import { listDocMarkdown } from './docs-payload.mjs';
-import './typescript-runtime.mjs';
 
-// 先注册包内加载钩子，再解析 TypeScript 模块图（npx 的包位于 node_modules）。
-const { readConfigObject } = await import('../lib/workspace.ts');
-const { installPreset } = await import('../lib/preset.ts');
+// Host 数据层使用 build:host 预编译的同目录 .js：DSH Go 的 iOS 运行时移除了
+// WebAssembly，不能依赖 Node 的原生 TypeScript 类型擦除。
+const { readConfigObject } = await import('../lib/workspace.js');
+const { installPreset } = await import('../lib/preset.js');
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const metadata = JSON.parse(fs.readFileSync(path.join(source, 'package.json'), 'utf8'));
@@ -586,7 +585,7 @@ export async function main(args = process.argv.slice(2)) {
         process.exitCode = 0;
       } else {
         // 动态 import：`install` / 构建不该被记忆迁移那一套拖进来（与 export 同一条纪律）。
-        const { migrateCommand } = await import('../lib/memory-migrate.ts');
+        const { migrateCommand } = await import('../lib/memory-migrate.js');
         process.exitCode = migrateCommand(options);
       }
     }
@@ -594,7 +593,7 @@ export async function main(args = process.argv.slice(2)) {
       const options = parseExportArgs(args.slice(1));
       // 动态 import：其余子命令（安装 / 构建）不该被导出域那套东西拖进来，
       // 也保证「没装 React 的机器上跑 install」不会因为解析 React 而失败。
-      const { exportCommand } = await import('../lib/export/cli.ts');
+      const { exportCommand } = await import('../lib/export/cli.js');
       process.exitCode = await exportCommand(options);
     }
     else if (args[0] === 'build-plugin') {
@@ -605,6 +604,9 @@ export async function main(args = process.argv.slice(2)) {
       console.log(`StudyMate ${result.version} OpenAI 插件已构建。\n插件目录：${result.plugin}\n插件 ZIP：${result.archive}\n安装方法见插件目录中的 README.md。`);
     }
     else if (args[0] === 'build-antigravity') {
+      // 仅桌面端 Antigravity 构建需要 TS 运行时与侧栏 reader；延迟加载，避免 DSH Go
+      // 启动插件时连带装载 TypeScript 类型擦除。
+      const { buildAntigravityPlugin } = await import('./antigravity-plugin.mjs');
       let output;
       for (let i = 1; i < args.length; i++) {
         if (args[i] === '--output' && args[i + 1] && !args[i + 1].startsWith('--')) {

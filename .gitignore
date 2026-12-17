@@ -8,3 +8,6 @@ dist/
 /workspace/
 # 浏览器 QA 的产物（截图集 + summary.json）：本地产物，不进库
 .shots/
+# Host 预编译产物（build:host 在打包前生成，与 .ts 同目录；不入库）
+lib/**/*.js
+bin/dsh-plugin.js

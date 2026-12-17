@@ -260,13 +260,13 @@ export function validatePack(pack) {
   // 根级的 README* / LICEN[CS]E* / COPYING* **不归 files 管**：npm 一定会把它们打进 tarball
   // （`files: ["lib"]` 的包照样进 README.en.md，npm 11 实测）。白名单认下这批——npm 塞进来、
   // 我们自己拦下，发布就卡在打包校验这步：#155（README.en.md，2026-10-10 的 Release）。
-  const allowed = /^(?:package\.json|cordis\.patch\.yml|CHANGELOG\.md|README(?:\.[^/]*)?|LICEN[CS]E(?:\.[^/]*)?|COPYING(?:\.[^/]*)?|locale\/[^/]+\.json|dist\/client\.js|dist\/client\.notes\.js|dist\/client-notices\.txt|bin\/[^/]+\.(?:mjs|ts)|lib\/.+|openai\/studymate\/(?:\.codex-plugin\/plugin\.json|scripts\/[^/]+\.mjs|skills\/learning-system\/references\/[^/]+\.md)|antigravity\/studymate\/.+|preset\/(?:learning|qa|skills)\/.+|schemas\/[^/]+\.json|templates\/.+|docs\/(?:[^/]+\/)*[^/]+\.md|docs\/images\/.+)$/u;
+  const allowed = /^(?:package\.json|cordis\.patch\.yml|CHANGELOG\.md|README(?:\.[^/]*)?|LICEN[CS]E(?:\.[^/]*)?|COPYING(?:\.[^/]*)?|locale\/[^/]+\.json|dist\/client\.js|dist\/client\.notes\.js|dist\/client-notices\.txt|bin\/[^/]+\.(?:mjs|ts|js)|lib\/.+|openai\/studymate\/(?:\.codex-plugin\/plugin\.json|scripts\/[^/]+\.mjs|skills\/learning-system\/references\/[^/]+\.md)|antigravity\/studymate\/.+|preset\/(?:learning|qa|skills)\/.+|schemas\/[^/]+\.json|templates\/.+|docs\/(?:[^/]+\/)*[^/]+\.md|docs\/images\/.+)$/u;
   for (const file of files) {
     if (!allowed.test(file) || /(^|\/)(?:\.env(?:\..*)?|\.npmrc|\.git|node_modules|__pycache__|\.DS_Store|[^/]+\.pyc)(\/|$)/.test(file)) {
       throw new Error(`Unexpected or private file in npm tarball: ${file}.`);
     }
   }
-  for (const required of ['cordis.patch.yml', CLIENT_ENTRY, CLIENT_CHUNK, CLIENT_NOTICES, 'bin/dsh-plugin.ts', 'bin/studymate.mjs', 'bin/skill-compat.mjs', 'bin/openai-plugin.mjs', 'bin/openai-skill-compat.mjs', 'lib/preset.ts', 'locale/en.json', 'locale/zh.json', 'docs/images/icon.png', 'openai/studymate/.codex-plugin/plugin.json', 'docs/使用/Codex与ChatGPT.md', 'preset/learning/agent.cordis.yml', 'preset/qa/agent.cordis.yml', 'preset/skills/learning-system/SKILL.md', 'antigravity/studymate/plugin.json']) {
+  for (const required of ['cordis.patch.yml', CLIENT_ENTRY, CLIENT_CHUNK, CLIENT_NOTICES, 'bin/dsh-plugin.ts', 'bin/dsh-plugin.js', 'bin/studymate.mjs', 'bin/skill-compat.mjs', 'bin/openai-plugin.mjs', 'bin/openai-skill-compat.mjs', 'lib/preset.ts', 'locale/en.json', 'locale/zh.json', 'docs/images/icon.png', 'openai/studymate/.codex-plugin/plugin.json', 'docs/使用/Codex与ChatGPT.md', 'preset/learning/agent.cordis.yml', 'preset/qa/agent.cordis.yml', 'preset/skills/learning-system/SKILL.md', 'antigravity/studymate/plugin.json']) {
     if (!files.includes(required)) throw new Error(`npm tarball is missing ${required}.`);
   }
   for (const prefix of ['schemas/', 'templates/', 'docs/', 'locale/']) if (!files.some(file => file.startsWith(prefix))) throw new Error(`npm tarball is missing ${prefix}.`);
@@ -283,6 +283,13 @@ export function validatePack(pack) {
   }
 }
 
+/** 预编译 Host 侧 TypeScript（`scripts/build-host.mjs`）：把 bin/dsh-plugin.ts 与 lib 下的 .ts
+ * 编译为同目录 ESM .js，运行时不再需要 Node 的 TypeScript 类型擦除（DSH Go 的 iOS 运行时
+ * 移除了 WebAssembly，原生 TS 加载无法工作）。调用方必须已 `npm ci --include=dev`。 */
+export function buildHost(execute = command) {
+  execute('npm', ['run', '--silent', 'build:host']);
+}
+
 /** 构建客户端 bundle（`scripts/build-client.mjs`）：`exports["./client"]` 要的 dist/client.js
  * 与它旁边的许可全文。解包后的客户端工具全在 devDependencies 里，所以调用方必须先
  * `npm ci --include=dev`。 */
@@ -290,11 +297,17 @@ export function buildClient(execute = command) {
   execute('npm', ['run', '--silent', 'build:client']);
 }
 
+/** 打包前必须同时刷新 Host 编译产物与客户端 bundle。 */
+export function buildReleaseArtifacts(execute = command) {
+  buildHost(execute);
+  buildClient(execute);
+}
+
 /** 每次真正打包之前都把客户端产物重新构建一遍：`npm pack` 带 `--ignore-scripts`，prepack
  * 不会触发，产物只能由这条路径自己保证。顺序是硬的——先构建、后打包；构建失败就不打包，
  * 旧产物不得混进 tarball。`prepack` 是本地 `npm pack`/`npm publish` 的同类保证，真打包路径
  * 不走它，所以这里不能省。 */
-export function packPackage({ build = buildClient, execute = command } = {}) {
+export function packPackage({ build = buildReleaseArtifacts, execute = command } = {}) {
   build(execute);
   const directory = mkdtempSync(join(process.env.RUNNER_TEMP || tmpdir(), 'studymate-pack-'));
   // 注入的 `execute` 与默认实现走同一个 `packEntry`：npm 11 的数组、npm 12 的对象都认（#250）。

@@ -347,6 +347,21 @@ test('packed npm package loads CLI and both plugins inside node_modules', t => {
 
   // 每条公开入口都在全新的 Node 进程里启动，不能借前一条入口已经注册的加载钩子过关。
   assert.equal(run([path.join(installed, 'bin', 'studymate.mjs'), '--version']).stdout.trim(), version);
+  // DSH Go 的 iOS 引擎以 --jitless 运行并移除了 WebAssembly；公开入口不得再依赖运行期 TypeScript 类型擦除。
+  assert.equal(run(['--jitless', path.join(installed, 'bin', 'studymate.mjs'), '--version']).stdout.trim(), version);
+  run(['--jitless', '--input-type=module', '-e', `
+    import assert from 'node:assert/strict';
+    assert.equal(typeof WebAssembly, 'undefined', '需要 --jitless 真正禁用 WebAssembly');
+    const plugin = await import('@yunmiao/studymate');
+    assert.deepEqual(plugin.inject, ['agentPresets']);
+    assert.equal(typeof plugin.apply, 'function');
+    assert.equal(typeof plugin.Config, 'function');
+    for (const specifier of ['@yunmiao/studymate/learning-preset', '@yunmiao/studymate/qa-preset']) {
+      const preset = await import(specifier);
+      assert.deepEqual(preset.inject, ['tools'], specifier + ' 缺 inject');
+      assert.equal(typeof preset.apply, 'function', specifier + ' 缺 apply');
+    }
+  `]);
   const foreign = path.join(consumer, 'node_modules', 'foreign');
   fs.mkdirSync(foreign);
   fs.writeFileSync(path.join(foreign, 'package.json'), JSON.stringify({ type: 'module', exports: './index.ts' }));
