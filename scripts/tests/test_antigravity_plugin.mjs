@@ -81,7 +81,7 @@ test('导出的 Antigravity ZIP 是一份完整的插件：角色、技能、sch
   assert.ok(controller.includes('ask_question'), 'Controller should use ask_question');
   assert.ok(controller.includes('Antigravity 宿主约定'), 'Controller should include Antigravity host guide');
   // Python 引擎随 #83 退役：导出件里没有脚本命令，只有「按 schema 自查」与那条导出 CLI。
-  assert.ok(controller.includes('npx -y @yunmiao/studymate@latest export'), 'Controller should say how to export');
+  assert.ok(controller.includes('npx -y studymate-dsh@latest export'), 'Controller should say how to export');
   assert.ok(controller.includes('sidecar://studymate/reader/'), 'Controller should link to the native reader panel');
   assert.ok(!controller.includes('python3'), 'Controller must not invoke Python any more');
 

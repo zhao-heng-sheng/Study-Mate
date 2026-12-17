@@ -36,7 +36,7 @@ I don't think that does justice to all the trust and stars it has received. I'm 
 **DSH requirements**: DSH 0.1.7-alpha.1+, Node.js (see `engines` in `package.json` for supported versions), and `pnpm` on PATH (`dsh plugin` forwards to pnpm). **Python is not required**: the engine is a TypeScript plugin that ships with the package.
 
 ```bash
-dsh plugin --profile web add @yunmiao/studymate
+dsh plugin --profile web add studymate-dsh
 ```
 
 Then **restart DSH** (CLI: reopen `dsh web`; desktop: quit completely and reopen), pick 「学习模式」 when creating a new session, and switch to the reader from the sidebar. On first start the plugin configures the engine path and the two presets itself; the study workspace defaults to `~/StudyMate` and an existing configuration is kept.
@@ -44,15 +44,15 @@ Then **restart DSH** (CLI: reopen `dsh web`; desktop: quit completely and reopen
 - **Desktop app (DeepSeek Harness Desktop)**: the desktop app bundles its own DSH. Launch it at least once, then use `--profile desktop` instead of `--profile web`; if you have no `dsh` command at hand, install by package name from the desktop app's plugin market. After installing, **quit the desktop app completely and reopen it**.
 - **Official CLI**: first run `npm install -g @deepseek-ai/dsh@latest`, then run the command above (it goes into the `web` profile by default); start it with `dsh web`.
 
-**Updating**: `dsh plugin --profile web update @yunmiao/studymate@latest`, then restart DSH (desktop: quit completely and reopen; CLI: restart and create a new session).
+**Updating**: `dsh plugin --profile web update studymate-dsh@latest`, then restart DSH (desktop: quit completely and reopen; CLI: restart and create a new session).
 
-**On DSH below 0.1.7-alpha.1**, or when you need to name the study workspace or a non-default desktop install location, use `npx -y @yunmiao/studymate@latest install` (`--workspace <dir>`, `--profile <name>`, `--dsh <bundled desktop dsh>`). It only installs the engine materials plus two preset declarations and **will not give you the reader** — upgrade DSH if you can. See the [installation guide](docs/使用/安装.md).
+**On DSH below 0.1.7-alpha.1**, or when you need to name the study workspace or a non-default desktop install location, use `npx -y studymate-dsh@latest install` (`--workspace <dir>`, `--profile <name>`, `--dsh <bundled desktop dsh>`). It only installs the engine materials plus two preset declarations and **will not give you the reader** — upgrade DSH if you can. See the [installation guide](docs/使用/安装.md).
 
 - **Your first lesson**: pick 「学习模式」 when creating a new session and say "I want to learn [some subject]". Study data is written directly into the configured study workspace (staging mode has been removed, so there is no "ask where to put it at the end and move it again" step).
 - **Not sure what to learn yet**: in the study conversation, say "I don't know what to learn, help me pick a direction". You can explore first and decide later whether to start a course. If you already have a subject in mind or are resuming, the usual flow applies.
 - **The study workspace defaults to `~/StudyMate`, and all lessons and memory live in it**. An existing configuration is kept.
 - **Reading happens in the DSH reader**: after installing, pick 「学习模式」 for a new session and switch to the reader from the sidebar to read lessons, answer exercises, and search sources. Pages are rendered live by the reader; HTML is no longer pre-generated.
-- **Reading offline**: say "export a copy I can read offline" in the session, or run `npx -y @yunmiao/studymate export` yourself. The output goes to `<workspace>/export/`, with `index.html` as the entry point.
+- **Reading offline**: say "export a copy I can read offline" in the session, or run `npx -y studymate-dsh export` yourself. The output goes to `<workspace>/export/`, with `index.html` as the entry point.
 
 For the workspace, updating, the desktop app, continuing on another machine, and the fallback for older DSH versions, see the [installation guide](docs/使用/安装.md).
 
@@ -67,10 +67,10 @@ Download **studymate-openai.zip** from the [latest release](https://github.com/M
 Build and install in one step:
 
 ```bash
-npx -y @yunmiao/studymate@latest build-antigravity --install
+npx -y studymate-dsh@latest build-antigravity --install
 ```
 
-Once installed, Antigravity gets a native **StudyMate Reader** panel in the side bar (`sidecar://studymate/reader/`): read lessons, answer and grade practice, annotate, take notes, and run labs against the same study workspace. On machines without Antigravity, `npx -y @yunmiao/studymate@latest export` still produces a self-contained offline page.
+Once installed, Antigravity gets a native **StudyMate Reader** panel in the side bar (`sidecar://studymate/reader/`): read lessons, answer and grade practice, annotate, take notes, and run labs against the same study workspace. On machines without Antigravity, `npx -y studymate-dsh@latest export` still produces a self-contained offline page.
 
 From a checkout you can also run `npm run build:antigravity` and import the ZIP manually (see the [Antigravity guide](docs/使用/Antigravity.md)).
 
@@ -98,7 +98,7 @@ StudyMate is a **math/CS study workflow, set of SKILLs, and DSH plugin**. It sup
 
 <img src="docs/images/preview-lesson.png" width="640" alt="Lesson example">
 
-The reader is the output itself: lesson pages are rendered live by the reader, with formulas, images, and exercises all included. When you need a copy that opens offline, use export (`npx -y @yunmiao/studymate export`, output in `<workspace>/export/`). The repository **no longer contains a sample workspace**: test subjects are created and thrown away on the fly ([ADR-0009](docs/adr/0009-示例与生成产物不再入库.md)). See the preview images above for screenshots.
+The reader is the output itself: lesson pages are rendered live by the reader, with formulas, images, and exercises all included. When you need a copy that opens offline, use export (`npx -y studymate-dsh export`, output in `<workspace>/export/`). The repository **no longer contains a sample workspace**: test subjects are created and thrown away on the fly ([ADR-0009](docs/adr/0009-示例与生成产物不再入库.md)). See the preview images above for screenshots.
 
 ## Usage Examples
 
@@ -127,7 +127,7 @@ The standalone Web runtime (`study-mate-web/`, FastAPI + Next.js) used to live o
 
 For the directory tree, what each directory does, and who maintains which file, see [Engineering Constraints](docs/规范/工程约束.md) §2 (directories and rule ownership) and [File Ownership](docs/规范/文件归属.md). Each is the single source of truth, so they aren't copied here.
 
-On the DSH side, it is **one plugin package** (`@yunmiao/studymate`): the Host half registers the native tools and the reader's data routes, and the Client half is the reader itself. The installer writes the presets and workspace configuration. Study data lives in a separate `~/StudyMate` by default, so you don't need to keep the source repository; see the [installation guide](docs/使用/安装.md).
+On the DSH side, it is **one plugin package** (`studymate-dsh`): the Host half registers the native tools and the reader's data routes, and the Client half is the reader itself. The installer writes the presets and workspace configuration. Study data lives in a separate `~/StudyMate` by default, so you don't need to keep the source repository; see the [installation guide](docs/使用/安装.md).
 
 For what the study workspace looks like inside (subject folders, lessons, labs, records, lesson types, and question types), see [User Guide §6](docs/使用/使用说明.md#六学习数据存在哪).
 
@@ -138,7 +138,7 @@ For what the study workspace looks like inside (subject folders, lessons, labs, 
 <details>
 <summary><b>I installed it but can't see the lesson pages</b></summary>
 
-Lessons are **rendered live by the reader**, and HTML is no longer pre-generated (the page templates were retired in #83). In DSH, create a new session with 「学习模式」 and switch to the reader from the sidebar. For a copy that opens offline, run `npx -y @yunmiao/studymate export`; the output is in `<workspace>/export/`.
+Lessons are **rendered live by the reader**, and HTML is no longer pre-generated (the page templates were retired in #83). In DSH, create a new session with 「学习模式」 and switch to the reader from the sidebar. For a copy that opens offline, run `npx -y studymate-dsh export`; the output is in `<workspace>/export/`.
 </details>
 
 <details>

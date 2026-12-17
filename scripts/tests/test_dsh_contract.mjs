@@ -238,7 +238,7 @@ test('宿主契约：参考实现的 createWebhookSession 仍然带着那四个�
    并且用宿主自己的求值方式（`with (ctx) { return eval(expr) }`，`baseUrl` 指宿主安装根）
    求一遍必须是 true。这样既抓「宿主删了东西」，也抓「条件写反了、永远不停用」。
 
-   自己的两条子路径（`@yunmiao/studymate/*`）跳过：它们由安装器写进 profile，宿主安装根上
+   自己的两条子路径（`studymate-dsh/*`）跳过：它们由安装器写进 profile，宿主安装根上
    本来就没有，不是宿主契约的一部分。 */
 const PRESET_SOURCES = [
   ['学习模式', path.join('preset', 'learning', 'agent.cordis.yml')],
@@ -277,7 +277,7 @@ test('宿主契约：预设里每一行的模块都解析得到，解析不到�
     }));
     assert.ok(rows.length > 0, `${label}的预设一行都没读出来：${relative}`);
     for (const row of rows) {
-      if (row.name.startsWith('cordis:') || row.name.startsWith('@yunmiao/studymate')) continue;
+      if (row.name.startsWith('cordis:') || row.name.startsWith('studymate-dsh')) continue;
       if (resolvable(row.name)) continue;
       const expression = row.disabled !== null && typeof row.disabled === 'object' && '__jsExpr' in row.disabled
         ? row.disabled.__jsExpr

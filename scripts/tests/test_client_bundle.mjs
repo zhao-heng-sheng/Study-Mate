@@ -11,7 +11,7 @@ import { clientInternals, findByProp, viewText } from './fixtures/client_harness
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const reading = `// window.__ModuleLoader__.load() in a comment is not a second declaration.
-window.__ModuleLoader__.load({id:'@yunmiao/studymate',factory(require, options){
+window.__ModuleLoader__.load({id:'studymate-dsh',factory(require, options){
 const React=require('react');return{inject:['slots'],apply(ctx){ctx.calls.push('reading');ctx.options=options;ctx.react.push(React);return()=>ctx.calls.push('reading-disposed');}};}});`;
 /** 入口侧懒控制器（与 client/notes/host/lazy-bridge.jsx 同形状的最小夹具）：entry 工厂收到 notes 形状
  * 与 attach；组件本身不在入口——真实产物里它们住在 client.notes.js 分块里。 */
@@ -60,7 +60,7 @@ function materialize(source) {
 test('单入口只注册正式包，工厂物化前不挂载面板或注入样式', () => {
   const result = materialize(composeClient(reading, controller));
   assert.equal(result.registrations.length, 1);
-  assert.equal(result.registrations[0].id, '@yunmiao/studymate');
+  assert.equal(result.registrations[0].id, 'studymate-dsh');
   assert.equal(result.registrations[0].chunk, undefined, '入口登记不许带 chunk 字段');
   assert.deepEqual([...result.plugin.inject], ['slots', 'sessions']);
   assert.equal(result.sandbox.window.__ModuleLoader__, result.loader);
@@ -91,7 +91,7 @@ test('懒控制器缺 createNotesEntry / attach / injectServices 时，工厂物
 test('入口声明缺失、重复或包名不符时构建/载入失败，不劫持全局加载器', () => {
   assert.throws(() => composeClient('const x=1;', controller), /exactly one/);
   assert.throws(() => composeClient(reading + '\n' + reading, controller), /exactly one/);
-  assert.throws(() => materialize(composeClient(reading.replace("id:'@yunmiao/studymate'", "id:'other'"), controller)), /Unexpected reading/);
+  assert.throws(() => materialize(composeClient(reading.replace("id:'studymate-dsh'", "id:'other'"), controller)), /Unexpected reading/);
 });
 
 test('组件随宿主生命期清理：attach 的清理链与阅读端的反向执行', () => {
@@ -104,7 +104,7 @@ test('组件随宿主生命期清理：attach 的清理链与阅读端的反向�
 test('分块以 chunk 名登记，apply 先注限域样式再跑笔记模块', () => {
   const result = materialize(composeNotesChunk(chunkModule, '.notes{color:red}'));
   assert.equal(result.registrations.length, 1);
-  assert.equal(result.registrations[0].id, '@yunmiao/studymate');
+  assert.equal(result.registrations[0].id, 'studymate-dsh');
   assert.equal(result.registrations[0].chunk, 'client.notes.js');
   assert.equal(typeof result.plugin.NativeMainPanel, 'function');
   assert.equal(result.plugin.CHAT_SLOT, 'studymate.notes.session');
@@ -165,7 +165,7 @@ test('真实入口产物是单次正式登记的普通脚本，未夹带构建�
   const registrations = [];
   new vm.Script(source).runInNewContext({ window: { __ModuleLoader__: { load: value => registrations.push(value) } } });
   assert.equal(registrations.length, 1);
-  assert.equal(registrations[0].id, '@yunmiao/studymate');
+  assert.equal(registrations[0].id, 'studymate-dsh');
   assert.equal(registrations[0].chunk, undefined);
   assert.equal(typeof registrations[0].factory, 'function');
   assert.ok(!source.includes(root));

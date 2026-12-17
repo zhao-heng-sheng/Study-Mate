@@ -189,7 +189,7 @@ function makeNotesGate(loader, label, locale) {
 // 加 injectServices 与 attach(ctx)。
 export function createNotesEntry({ require }) {
   const loader = createNotesChunkLoader({ require })
-  const locale = createLocaleScope('@yunmiao/studymate/notes-loading', {
+  const locale = createLocaleScope('studymate-dsh/notes-loading', {
     zh: { loading: '无界笔记正在加载…', failed: '无界笔记加载失败', failed_detail: '无界笔记加载失败：{detail}', retry: '重试' },
     en: { loading: 'Loading unbounded notes…', failed: 'Unbounded notes could not be loaded', failed_detail: 'Unbounded notes could not be loaded: {detail}', retry: 'Retry' },
   })

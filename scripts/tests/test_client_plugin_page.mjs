@@ -101,7 +101,7 @@ test('插件页：locale 注册 zh/en 两本基线与两个官方槽位', () => 
   assert.deepEqual(byName('plugins.row.config').map(item => ({
     key: item.entry.key, locale: item.entry.locale,
   })), [{ key: PAGE_ROW_KEY, locale: PAGE_NS }]);
-  assert.equal(PAGE_ROW_KEY, '@yunmiao/studymate#studymate');
+  assert.equal(PAGE_ROW_KEY, 'studymate-dsh#studymate');
   assert.equal(STATUS_ENDPOINT, '/api/studymate/status');
 });
 

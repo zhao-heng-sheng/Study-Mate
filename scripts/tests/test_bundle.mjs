@@ -114,7 +114,7 @@ test('native loading initializes portable skills and owns the preset lifetime wi
   assert.deepEqual(qa.plugins.find(row => row.id === 'skill-filesystem').config.customSkillDirs,
     [`${packageSkills}/local-qa`]);
   assert.ok(qa.plugins.some(row => row.id === 'studymate-qa-tools'
-    && row.name === '@yunmiao/studymate/qa-preset'));
+    && row.name === 'studymate-dsh/qa-preset'));
   // 原生加载的引擎 = 已安装的包自身：<root> 是包目录，技能随包发布，摆在包里的 preset/skills
   // （不是 `.dsh/skills`——那是宿主默认项目根扫描会命中的位置，见 test_skill_visibility.mjs）
   assert.ok(fs.statSync(path.join(root, 'preset/skills/learning-system/SKILL.md')).isFile());
@@ -308,7 +308,7 @@ test('an old host skips unsupported native loading without blocking startup', as
   assert.equal(warnings.length, 2);
   for (const warning of warnings) {
     assert.match(warning, /0\.1\.7-alpha\.1/);
-    assert.match(warning, /npx -y @yunmiao\/studymate@latest install/);
+    assert.match(warning, /npx -y studymate-dsh@latest install/);
   }
 });
 
@@ -336,7 +336,7 @@ test('packed npm package loads CLI and both plugins inside node_modules', t => {
   validatePack(pack);
   const archive = path.join(packs, pack.filename);
   passed(npm(['install', archive, '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false'], consumer));
-  const installed = path.join(consumer, 'node_modules', '@yunmiao', 'studymate');
+  const installed = path.join(consumer, 'node_modules', 'studymate-dsh');
   // 同样的道理：schemastery 由宿主提供，消费者目录里补一份（真实 profile 里它在宿主那一层）。
   provideHostSchema(consumer);
   // 必须是 npm 解出来的真实 node_modules 路径；源码检出与 npm link 都复现不了这次故障。
@@ -352,11 +352,11 @@ test('packed npm package loads CLI and both plugins inside node_modules', t => {
   run(['--jitless', '--input-type=module', '-e', `
     import assert from 'node:assert/strict';
     assert.equal(typeof WebAssembly, 'undefined', '需要 --jitless 真正禁用 WebAssembly');
-    const plugin = await import('@yunmiao/studymate');
+    const plugin = await import('studymate-dsh');
     assert.deepEqual(plugin.inject, ['agentPresets']);
     assert.equal(typeof plugin.apply, 'function');
     assert.equal(typeof plugin.Config, 'function');
-    for (const specifier of ['@yunmiao/studymate/learning-preset', '@yunmiao/studymate/qa-preset']) {
+    for (const specifier of ['studymate-dsh/learning-preset', 'studymate-dsh/qa-preset']) {
       const preset = await import(specifier);
       assert.deepEqual(preset.inject, ['tools'], specifier + ' 缺 inject');
       assert.equal(typeof preset.apply, 'function', specifier + ' 缺 apply');
@@ -368,7 +368,7 @@ test('packed npm package loads CLI and both plugins inside node_modules', t => {
   fs.writeFileSync(path.join(foreign, 'index.ts'), 'export const marker: number = 1;\n');
   run(['--input-type=module', '-e', `
     import assert from 'node:assert/strict';
-    import { inject, apply, Config } from '@yunmiao/studymate';
+    import { inject, apply, Config } from 'studymate-dsh';
     assert.deepEqual(inject, ['agentPresets']);
     assert.equal(typeof Config, 'function', '打包件的入口没有转出 Config');
     const configs = [], effects = [], warnings = [];
@@ -391,7 +391,7 @@ test('packed npm package loads CLI and both plugins inside node_modules', t => {
   assert.equal(f.yaml(f.config).root, installed);
   run(['--input-type=module', '-e', `
     import assert from 'node:assert/strict';
-    import { inject, apply } from '@yunmiao/studymate/qa-preset';
+    import { inject, apply } from 'studymate-dsh/qa-preset';
     assert.deepEqual(inject, ['tools']);
     const definitions = [], restrictions = [];
     apply({
@@ -407,7 +407,7 @@ test('packed npm package loads CLI and both plugins inside node_modules', t => {
     assert.deepEqual(restrictions, []);
 
     // #138：学习模式那条插件行把全部原生工具注册进**预设作用域**
-    const learning = await import('@yunmiao/studymate/learning-preset');
+    const learning = await import('studymate-dsh/learning-preset');
     assert.deepEqual(learning.inject, ['tools']);
     const learningDefinitions = [];
     learning.apply({

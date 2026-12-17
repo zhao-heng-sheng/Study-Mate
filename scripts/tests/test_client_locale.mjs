@@ -123,7 +123,7 @@ test('locale 订阅失败不阻止阅读，已注册字典不泄漏', () => {
   try {
     f = fixture({ broken: true });
     assert.match(home(f), /学习工作台/);
-    assert.equal(f.dictionaries.has('@yunmiao/studymate/reader'), false);
+    assert.equal(f.dictionaries.has('studymate-dsh/reader'), false);
     assert.equal(warnings.length, 1);
   } finally { console.warn = previous; f?.dispose(); }
 });

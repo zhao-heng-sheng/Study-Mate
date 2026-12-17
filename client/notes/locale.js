@@ -129,7 +129,7 @@ export const en = {
   course_association_unlinked: 'Not linked', manage_course_association: 'Manage course associations: {name}',
 };
 
-const scope = createLocaleScope('@yunmiao/studymate/notes', { zh, en });
+const scope = createLocaleScope('studymate-dsh/notes', { zh, en });
 export const nt = scope.t;
 export const registerNotesLocale = scope.attach;
 export function useNotesLocale() {

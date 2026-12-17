@@ -51,7 +51,7 @@ const ROLE_TOOL_NOTES = {
   'curriculum-designer': [
     { tools: ['view_file'], note: '读取资源清单 `RESOURCES.md`、输入背景、科目使命 `MISSION.md` 与 schema 规范。' },
     { tools: ['write_to_file'], note: '编写课程大纲暂存文件 `<subject_path>/.stage/curriculum-designer-<slug>/deliver/curriculum.yaml`。' },
-    { tools: ['run_command'], note: '跑宿主命令做本机的机械活（如 `npx -y @yunmiao/studymate@latest export`）；大纲本身按 `<root>/schemas/curriculum.schema.json` 逐项自查。' },
+    { tools: ['run_command'], note: '跑宿主命令做本机的机械活（如 `npx -y studymate-dsh@latest export`）；大纲本身按 `<root>/schemas/curriculum.schema.json` 逐项自查。' },
     { tools: ['invoke_subagent'], note: '规格写明本角色不派子 agent——要别的角色（补收集、出题、采图）写进报告由总控派。' },
   ],
   'learning-coach': [
@@ -297,7 +297,7 @@ function adaptAntigravityController(body) {
   result = replaceRequired(
     result,
     /^- \*\*机械步骤归工具\*\*[^\n]+/m,
-    '- **机械步骤归宿主做法**：本宿主没有原生工具，也没有引擎脚本；按「Antigravity 宿主约定」逐项自查并把结论如实报出（不假装调用过工具、不凭空说“已通过校验”），导出用 `npx -y @yunmiao/studymate@latest export`。',
+    '- **机械步骤归宿主做法**：本宿主没有原生工具，也没有引擎脚本；按「Antigravity 宿主约定」逐项自查并把结论如实报出（不假装调用过工具、不凭空说“已通过校验”），导出用 `npx -y studymate-dsh@latest export`。',
     'controller mechanics bullet'
   );
 
@@ -505,7 +505,7 @@ ${rolePrompt}
 ## 宿主执行规范
 - **插件根目录定位与只读原则**：根目录记为 \`<root>\`，包含 \`skills/\`、\`agents/\`、\`templates/\`、\`schemas/\`。插件目录属于只读静态资产，严禁在 \`<root>\` 下写临时脚本、数据、测试文件或编译缓存。
 - **规范与 Schema 查阅**：查阅规范协议使用 \`view_file\` 查阅 \`<root>/skills/<规范名>/SKILL.md\`；查验数据结构查阅 \`<root>/schemas/<名称>.schema.json\`。
-- **命令规范**：本插件不含引擎脚本；需要跑宿主命令（如导出 \`npx -y @yunmiao/studymate@latest export\`）时，所有路径参数使用绝对路径并正确加单引号，严禁未转义拼接学生输入。
+- **命令规范**：本插件不含引擎脚本；需要跑宿主命令（如导出 \`npx -y studymate-dsh@latest export\`）时，所有路径参数使用绝对路径并正确加单引号，严禁未转义拼接学生输入。
 - **隔离暂存与交付路径**：产物必须写入 \`<subject_path>/.stage/${name}-<节点id>/deliver/<相对路径>\`，内部层级与正式科目目录一一对应，严禁直接向正式科目目录写文件。
 - **质量防线与交稿自检**：交付前必须逐项自查（按 \`<root>/schemas/*.schema.json\`、内容格式与图片库规范），并把自查结论（逐条问题与放行判断）写进报告；说不清的一律不算通过。
 - **交互边界与汇报清单**：作为专业子代理在后台独立运行，无面向用户的交互通道，不向用户提问，不调用 \`ask_question\`。任务完成后直接向父智能体汇报交付清单（相对路径 + 一句话内容）、关键决策判断与自检结论，由总控负责校验与合并搬移。

@@ -12,7 +12,7 @@ import { addChangelog, bumpVersion, mergedPullRequests, notesFromChangelog, regi
   compareReleaseTags, withInstallationNotes, githubReleaseBody } from './release.mjs';
 
 const repository = 'Miaotofu01/Study-Mate';
-const name = '@yunmiao/studymate';
+const name = 'studymate-dsh';
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'studymate-release-test-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
@@ -106,7 +106,7 @@ test('release body drops the commit log and keeps grouped PRs, links and install
   assert.match(body, /#### 笔记/);
   assert.match(body, /\[完整更新记录\]\(https:\/\/github\.com\/Miaotofu01\/Study-Mate\/blob\/v0\.2\.0\/CHANGELOG\.md\)/);
   assert.match(body, /\[完整比较\]\(https:\/\/github\.com\/Miaotofu01\/Study-Mate\/compare\/v0\.1\.0\.\.\.v0\.2\.0\)/);
-  assert.match(body, /npx -y @yunmiao\/studymate@0\.2\.0 install/);
+  assert.match(body, /npx -y studymate-dsh@0\.2\.0 install/);
   assert.doesNotMatch(body, /### 所有提交/);
   assert.doesNotMatch(body, /提交记录仍全量保留/);
   // 重跑拿已生成的正文再算一次，结果不变（页脚与安装说明不叠加）。
@@ -150,7 +150,7 @@ test('oversized release bodies drop maintenance first, then fall back to version
   assert.match(trimmed, /### 修复/);
   assert.doesNotMatch(trimmed, /### 维护与内部/);
   assert.match(trimmed, /\[完整更新记录\]/);
-  assert.match(trimmed, /npx -y @yunmiao\/studymate@0\.2\.0 install/);
+  assert.match(trimmed, /npx -y studymate-dsh@0\.2\.0 install/);
 
   const fixesOnly = [];
   for (let number = 1; number <= 2500; number++) fixesOnly.push({ number, title: `fix(引擎): 第 ${number} 条很长的修复说明${'文'.repeat(60)}` });
@@ -160,7 +160,7 @@ test('oversized release bodies drop maintenance first, then fall back to version
   assert.match(fallback, /^## 0\.2\.0\n/);
   assert.match(fallback, /正文长度限制/);
   assert.match(fallback, /\[完整更新记录\]/);
-  assert.match(fallback, /npx -y @yunmiao\/studymate@0\.2\.0 install/);
+  assert.match(fallback, /npx -y studymate-dsh@0\.2\.0 install/);
 });
 
 test('first release includes history; v0.1 legacy tag bounds later release history', t => {
@@ -258,7 +258,7 @@ test('npm publication waiting tolerates delayed registry visibility and reports 
   assert.equal(missing.remote, null);
   assert.ok(missing.elapsed <= 60_000);
   const message = publicationPending('2.0.2', { ...missing, status: 0 });
-  assert.match(message, /registry\.npmjs\.org\/@yunmiao\/studymate\/2\.0\.2/);
+  assert.match(message, /registry\.npmjs\.org\/studymate-dsh\/2\.0\.2/);
   assert.match(message, /队列/);
   assert.match(message, /RELEASE_NPM_WAIT_SECONDS/);
 
@@ -464,7 +464,7 @@ test('plugin release build checks the prepared version and produces a SHA256 art
 
 test('release notes give both exact-version DSH installation and the OpenAI ZIP', () => {
   const body = withInstallationNotes('手工保留的版本说明', '0.2.0');
-  assert.match(body, /npx -y @yunmiao\/studymate@0\.2\.0 install/);
+  assert.match(body, /npx -y studymate-dsh@0\.2\.0 install/);
   assert.match(body, /Codex \/ ChatGPT Work/);
   assert.match(body, /releases\/download\/v0\.2\.0\/studymate-openai\.zip/);
   assert.equal(withInstallationNotes(body, '0.2.0'), body);

@@ -7,7 +7,7 @@
        写错只记一条 `meta.error`，页面退回默认画布（用户看不出「没生效」）；
      · `locale/en.json` —— 宿主读标题/简介的字典从 **en** 起步（`dsh-app-boot` 的
        `readPluginMeta` → `dictionariesOf(englishPath)`）；只加 `zh.json` 时中文标题不会生效，
-       插件列表里显示的是包名 `@yunmiao/studymate`；
+       插件列表里显示的是包名 `studymate-dsh`；
      · `locale/<语言>.json` 的 `meta.detail`（**可选**）—— 有就校验路径与目标文档；没有时宿主回退包
        README（DSH Desktop 按显示语言选 `README.zh.md` / `README.en.md`，再回退 `README.md`）。
        本仓库两份都**不写**，与 dsh-win-pwsh7 同一条；

@@ -65,7 +65,7 @@ test('导出的 ZIP 是一份能脱离源码检出跑起来的插件', (t) => {
 
   const controllerSkill = fs.readFileSync(path.join(plugin, 'skills/learning-system/SKILL.md'), 'utf8');
   assert.match(controllerSkill, /没有引擎脚本/, '导出稿要说清本宿主没有引擎脚本');
-  assert.match(controllerSkill, /npx -y @yunmiao\/studymate@latest export/, '导出那条 CLI 要写在宿主约定里');
+  assert.match(controllerSkill, /npx -y studymate-dsh@latest export/, '导出那条 CLI 要写在宿主约定里');
   assert.doesNotMatch(controllerSkill, /python3/);
   assert.doesNotMatch(controllerSkill, /scripts\/[\w-]+\.p(?:y)/);
 

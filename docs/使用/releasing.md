@@ -6,7 +6,7 @@
 
 | 使用方 | 获取方式 | 发布位置 |
 | --- | --- | --- |
-| DSH | `dsh plugin --profile <档位> add @yunmiao/studymate`（低于 0.1.7-alpha.1 或要指定工作区时用 `npx -y @yunmiao/studymate@latest install`） | npm 包 |
+| DSH | `dsh plugin --profile <档位> add studymate-dsh`（低于 0.1.7-alpha.1 或要指定工作区时用 `npx -y studymate-dsh@latest install`） | npm 包 |
 | Codex / ChatGPT Work | 下载 `studymate-openai.zip`，通过客户端提供的插件导入入口安装 | 同版本 GitHub Release 附件 |
 
 **无头宿主只支持 `v1.0.0`**：Codex / ChatGPT Work 与 Google Antigravity 这两侧的支持范围停在 `v1.0.0`（见 [Codex 与 ChatGPT](Codex与ChatGPT.md)、[Antigravity](Antigravity.md)）。Release 每个版本仍会构建 `studymate-openai.zip`，但 1.1.0 起不保证在那两侧可用。
@@ -15,7 +15,7 @@
 
 ## 首次配置
 
-在 npm 的 [`@yunmiao/studymate` 设置](https://www.npmjs.com/package/@yunmiao/studymate/access)里添加 GitHub Actions Trusted Publisher：
+在 npm 的 [`studymate-dsh` 设置](https://www.npmjs.com/package/studymate-dsh/access)里添加 GitHub Actions Trusted Publisher：
 
 | 字段 | 值 |
 | --- | --- |

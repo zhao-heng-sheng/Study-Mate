@@ -96,7 +96,7 @@ test('随包缺一份：候选跳过、原因写进 tried，不许静默落到�
     assert.ok(error instanceof ReactMissingError);
     assert.ok(error.tried.some((line) => line.includes('随包') && line.includes(`缺 ${BUILDS.reactDom}`)),
       `tried 里要说清随包缺哪份（实际：${error.tried.join('；')}）`);
-    assert.match(error.message, /重装 @yunmiao\/studymate/, '要给一条能照着做的出路');
+    assert.match(error.message, /重装 studymate-dsh/, '要给一条能照着做的出路');
     return true;
   });
 

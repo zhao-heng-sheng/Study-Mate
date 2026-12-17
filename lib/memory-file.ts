@@ -45,7 +45,7 @@ const warnedLegacy = new Set<string>();
 /** 旧格式、能机械迁移时的提示语：给日志（与工作区摘要的 notes）用同一句。 */
 export function legacyMemoryNotice(file: string): string {
   return `共享记忆还是旧格式（${file}）：已按旧格式读取，规范内的分节照常生效。`
-    + '运行 npx -y @yunmiao/studymate@latest migrate 可一次性迁移成 MEMORY.yaml（幂等；旧文件会改名备份）。';
+    + '运行 npx -y studymate-dsh@latest migrate 可一次性迁移成 MEMORY.yaml（幂等；旧文件会改名备份）。';
 }
 
 /**
@@ -56,7 +56,7 @@ export function legacyMemoryNotice(file: string): string {
  */
 export function legacyUnreadableNotice(file: string): string {
   return `共享记忆还是旧格式（${file}）：旧文件里没有可识别的 \`## 分节\`，读不出来`
-    + '（内容还在盘上，不是丢了）。先跑 npx -y @yunmiao/studymate@latest migrate --dry-run 看报告，'
+    + '（内容还在盘上，不是丢了）。先跑 npx -y studymate-dsh@latest migrate --dry-run 看报告，'
     + '再按报告手工整理，或把能识别的部分搬进 MEMORY.yaml。';
 }
 

@@ -111,7 +111,7 @@ try {
   }
   assert.ok(fs.statSync(path.join(config.workspace, '.learning', 'subjects')).isDirectory());
 
-  const bootstrap = [...app.ctx.loader.entries()].filter(entry => entry.options.name === '@yunmiao/studymate');
+  const bootstrap = [...app.ctx.loader.entries()].filter(entry => entry.options.name === 'studymate-dsh');
   assert.equal(bootstrap.length, 1, 'Exactly one StudyMate bundle entry must exist');
   const entry = bootstrap[0];
   const oldFiber = entry.fiber;

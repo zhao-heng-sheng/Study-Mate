@@ -11,7 +11,7 @@
 //      GET/POST /api/studymate/reference —— 学生自加的参考资料：读取与写入（ADR-0010）。
 //
 // **原生工具不在这里**（#138）：九个学习工具 + 五个 `studymate_task_*` + 一个 `studymate_lab_run`
-// 由「学习模式」预设那条插件行（`@yunmiao/studymate/learning-preset`）注册进**预设作用域**，
+// 由「学习模式」预设那条插件行（`studymate-dsh/learning-preset`）注册进**预设作用域**，
 // 别的预设（含宿主内置的 standard）看不见它们。
 //
 // 三处刻意的写法，别顺手改回去：
@@ -125,7 +125,7 @@ export async function apply(
   const profile = ctx.get?.('profileContext');
   if (!profile || !ctx.agentPresets?.register) {
     startupFailure = '当前 DSH 不支持原生插件接口（需要 0.1.7-alpha.1+）';
-    console.warn(`StudyMate：${startupFailure}；已跳过原生加载。旧版请使用 npx -y @yunmiao/studymate@latest install。`);
+    console.warn(`StudyMate：${startupFailure}；已跳过原生加载。旧版请使用 npx -y studymate-dsh@latest install。`);
   } else {
     try {
       // installPayload 在 bin/studymate.mjs（本次不迁）：TS 从 JS 里推断出「四个必填参数」，
@@ -153,7 +153,7 @@ export async function apply(
   // `lib/tools/index.ts` 的 `registerStudyMateHost` 里，这个文件不认识任何工具。
   //
   // **原生工具不在这里**：九个学习工具 + 五个 `studymate_task_*` + 一个 `studymate_lab_run`
-  // 由「学习模式」预设那条插件行（`@yunmiao/studymate/learning-preset`）注册进**预设作用域**
+  // 由「学习模式」预设那条插件行（`studymate-dsh/learning-preset`）注册进**预设作用域**
   // ——落在 profile 根会让同一个 profile 里每个预设的会话都看见它们（#87 那条已知偏离）。
   //
   // 模块在这里 await 加载（不是丢一个浮动 Promise）：apply 返回时这些已经挂好；这个文件也可能
@@ -209,9 +209,9 @@ export async function apply(
   // 没工作区时给的那句「先跑一次 install」只在预设注册成功时成立：启动就失败（例如补丁解析不过）
   // 的场合，安装器走的是同一份补丁，再跑一遍也是同一个错误。把失败原因一并说清（#317）。
   const noWorkspaceMessage = startupFailure === ''
-    ? '没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。先跑一次 npx @yunmiao/studymate install。'
+    ? '没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。先跑一次 npx studymate-dsh install。'
     : `没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。原生加载失败（${startupFailure}）。`
-      + '先修好这条错误，再重跑一次 npx @yunmiao/studymate install。';
+      + '先修好这条错误，再重跑一次 npx studymate-dsh install。';
 
   // ── 阅读端的数据通路 ───────────────────────────────────────────────────
   // 每次请求现读工作区：学习文件是纯文本、体量小（目标态 §12「按需扫描足够」），

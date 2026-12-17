@@ -45,7 +45,7 @@ import { removeTreeSync } from './fs-remove.mjs';
 const BEGIN = '# BEGIN STUDYMATE LEARNING PRESET';
 const END = '# END STUDYMATE LEARNING PRESET';
 const PLUGIN = '@deepseek-ai/dsh-agent-preset';
-const BUNDLE = '@yunmiao/studymate';
+const BUNDLE = 'studymate-dsh';
 const BUNDLE_ENTRY_ID = 'studymate';
 
 /** 主预设的 id：学习模式。托管块与冲突检查按它 + `extraPresets` 的 id 一起认「我们的预设」。 */
@@ -614,7 +614,7 @@ export function installPreset(options: InstallPresetOptions): PresetRegistration
   if (handoff && !selected) {
     // 桌面端的保留档位只由它自带的启动器管。
     const launcher = profile === 'desktop' ? '桌面端自带的 dsh' : 'dsh';
-    throw new Error(`请先运行 ${launcher} plugin --profile ${profile} add @yunmiao/studymate，再切换原生安装`);
+    throw new Error(`请先运行 ${launcher} plugin --profile ${profile} add studymate-dsh，再切换原生安装`);
   }
   const bundle = native || handoff;
 
@@ -633,7 +633,7 @@ export function installPreset(options: InstallPresetOptions): PresetRegistration
   }
   if (native && original.includes(BEGIN)) {
     throw new Error('学习模式仍由 npx 管理；如需切换，请运行 '
-      + `npx -y @yunmiao/studymate@latest install --mode native --profile ${profile} 后重启 DSH`);
+      + `npx -y studymate-dsh@latest install --mode native --profile ${profile} 后重启 DSH`);
   }
   for (const [entries, location, globalPatch] of [
     [document.data, patch, false], [homeData, homePatch, true]] as const) {

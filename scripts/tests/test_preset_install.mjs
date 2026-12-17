@@ -32,7 +32,7 @@ import { removeFile, removeTree } from './fixtures/fs-rm.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PLUGIN = '@deepseek-ai/dsh-agent-preset';
 const BEGIN = '# BEGIN STUDYMATE LEARNING PRESET';
-const BUNDLE = '@yunmiao/studymate';
+const BUNDLE = 'studymate-dsh';
 
 /** 解析一份补丁文件。`!!js` 与 CordisLoader 同口径：读成它的标量原文。
     生产代码（`PATCH_PARSE_OPTIONS`）还开了多行 plain / 引号标量 / 跨行流式集合：DSH 设置页与宿主写盘
@@ -545,7 +545,7 @@ test('坏的 bundle 清单或坏补丁失败且不写盘', (t) => {
   const manifest = path.join(path.dirname(f.patch), 'package.json');
   fs.writeFileSync(f.patch, '[]\n', 'utf8');
   for (const value of ['{broken', '[]', '{"dsh": null}',
-    '{"dsh":{"profile":{"bundles":"@yunmiao/studymate"}}}', '{"dsh":{"profile":{"bundles":[null]}}}']) {
+    '{"dsh":{"profile":{"bundles":"studymate-dsh"}}}', '{"dsh":{"profile":{"bundles":[null]}}}']) {
     fs.writeFileSync(manifest, value, 'utf8');
     const before = fs.readFileSync(path.join(f.staged, 'agent.cordis.yml'));
     assert.throws(() => invoke(f), /package\.json/, value);
@@ -608,7 +608,7 @@ test('答疑模式与学习模式共用一段托管块：一个 BEGIN/END，两�
   assert.deepEqual(skillRow.config.customSkillDirs, ['__STUDYMATE_SKILLS__/local-qa']);
   assert.equal(skillRow.config.includeDefaultRoots, false);
   assert.ok(declarations[1].config.plugins.some(row => row.id === 'studymate-qa-tools'
-    && row.name === '@yunmiao/studymate/qa-preset'));
+    && row.name === 'studymate-dsh/qa-preset'));
   // 幂等：再来一次一个字节都不动
   assert.equal(invoke(f, { qa: true }).patchChanged, false);
   assert.equal(fs.readFileSync(f.patch, 'utf8'), text);

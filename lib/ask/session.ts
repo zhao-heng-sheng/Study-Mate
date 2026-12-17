@@ -302,7 +302,7 @@ export async function openAskSession(deps: AskSessionDeps, input: AskSessionInpu
     if (preset && typeof preset.id === 'string' && preset.id.trim()) presetId = preset.id.trim();
   } catch (error) {
     return errorView('preset-unavailable',
-      `读不到「答疑模式」预设（${QA_AGENT_PRESET}）：${messageOf(error)}。先跑一次 npx @yunmiao/studymate install，再重启 DSH`);
+      `读不到「答疑模式」预设（${QA_AGENT_PRESET}）：${messageOf(error)}。先跑一次 npx studymate-dsh install，再重启 DSH`);
   }
 
   const agents = deps.agents;
@@ -416,7 +416,7 @@ export function registerAskSessionRoute(ctx: AskSessionRouteContext): void {
         }
         const workspace = resolveWorkspace();
         if (!workspace) {
-          return routeError(500, 'workspace-missing', '没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。先跑一次 npx @yunmiao/studymate install。', { available: true });
+          return routeError(500, 'workspace-missing', '没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。先跑一次 npx studymate-dsh install。', { available: true });
         }
         try {
           const view = await openAskSession({

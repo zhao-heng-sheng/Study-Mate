@@ -9,7 +9,7 @@
 | 宿主 | 怎么执行 |
 |---|---|
 | **DSH** | 有原生工具：直接调下面这九个 `studymate_*`（以及任务域五个、实验域一个），拿结构化返回 |
-| **Antigravity / Codex / ChatGPT Work** | **没有原生工具，也没有引擎脚本**——下面这些名字在那些宿主里一个都不存在。正文里点名它们的地方，导出时已换成**本宿主的做法**：按 `<root>/schemas/*.schema.json` 与技能里的格式要求逐项自查，并把自查结论如实报出；导出走 `npx -y @yunmiao/studymate@latest export`。映射表在两个适配器的 `NATIVE_TOOL_FALLBACK`，导出稿由各自的「宿主约定」写明这一点 |
+| **Antigravity / Codex / ChatGPT Work** | **没有原生工具，也没有引擎脚本**——下面这些名字在那些宿主里一个都不存在。正文里点名它们的地方，导出时已换成**本宿主的做法**：按 `<root>/schemas/*.schema.json` 与技能里的格式要求逐项自查，并把自查结论如实报出；导出走 `npx -y studymate-dsh@latest export`。映射表在两个适配器的 `NATIVE_TOOL_FALLBACK`，导出稿由各自的「宿主约定」写明这一点 |
 
 无头侧**不要把工具名当成能调用的东西**，也不要假装调用过；缺的能力按宿主约定如实说明。
 
@@ -90,7 +90,7 @@
   notes: [ "…" ] }
 ```
 
-- `ready: false`：**不抛异常**——开场问"学什么"之前工作区可能还没建。这时 `subjects: []`、`memory.markdown: ""`，`notes` 里有一句该怎么办（没配工作区就提示跑一次 `npx @yunmiao/studymate install`）。
+- `ready: false`：**不抛异常**——开场问"学什么"之前工作区可能还没建。这时 `subjects: []`、`memory.markdown: ""`，`notes` 里有一句该怎么办（没配工作区就提示跑一次 `npx studymate-dsh install`）。
 - `memory.markdown` 只是共享记忆里**画像三节**（`我是谁` / `教学偏好` / `学习习惯`）的投影，不是整份文件：`积累`（角色攒下的干活笔记）与整份科目记忆**永不进任何上下文**，要读就自己按「文件归属」找路径、grep 键。`present` 说的是「文件在不在」，所以「只有 `积累`」的文件是 `present: true` + 空 `markdown`。
 - `current: null` 是「这门课还没有节点」，不是「读失败」；`nodes: []` 同理。
 - `recentRecords` 每个科目**最多 5 条**（开场要的是"最近学到哪"，不是整本档案）。
@@ -214,7 +214,7 @@ Antigravity / Codex / ChatGPT Work 上没有原生工具，也**没有引擎脚�
 | 位次重排 | 按 `curriculum.yaml` 的节点顺序改 `lessons/` 的文件名序号（`NNNN-<节点id>.<后缀>`），先列清单再动手 |
 | 无题理由 | 把 `empty_reason:` 写进内容文件对应的 `::: quiz` 块（锚点逐字匹配，别动正文其余部分） |
 | 在学生本机上代跑题目里声明的测试命令（`studymate_lab_run`） | **没有等价做法**：无头宿主没有「学生本机」这条通道，如实说明这一轨在那里跑不了（别假装跑过、也别把输出编出来）。学生自己在终端里跑那条命令，再把输出贴回来 |
-| **导出**（学生的阅读体验全靠它） | `npx -y @yunmiao/studymate@latest export`——没有参数也能跑，产物落 `<LEARN_WORKSPACE>/export/`，入口 `index.html` |
+| **导出**（学生的阅读体验全靠它） | `npx -y studymate-dsh@latest export`——没有参数也能跑，产物落 `<LEARN_WORKSPACE>/export/`，入口 `index.html` |
 
 > 这里以前是一张「旧命令 → 新工具」的对照表。旧命令已经不存在了（Python 引擎随 #83 退役），
 > 表也一并退役：留着它只会让人以为还能照旧命令做事。

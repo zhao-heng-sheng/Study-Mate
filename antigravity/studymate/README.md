@@ -14,5 +14,5 @@ Antigravity 侧栏里的交互式学习面板。
   面板后端直接复用仓库的 `lib/` 数据层（`sidecars/reader/engine/lib/` 是构建期拷贝），
   所以它读写的就是同一份学习工作区，不存在第二套数据格式。
 
-离线补充：`npx -y @yunmiao/studymate@latest export` 可以把当前学习工作区导出成一份自包含的
+离线补充：`npx -y studymate-dsh@latest export` 可以把当前学习工作区导出成一份自包含的
 静态页面（`file://` 直接打开），适合没有 Antigravity 的机器或想存档的场合。

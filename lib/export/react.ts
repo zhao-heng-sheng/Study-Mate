@@ -121,7 +121,7 @@ export class ReactMissingError extends Error {
   constructor(tried: readonly string[]) {
     super('[EXPORT_REACT_MISSING] 导出要一份 React（离线页面跑的就是阅读端本体，它是 React 组件），'
       + '这台机器上没找到 react / react-dom 的 production 构建。'
-      + '本包自带的那份（lib/export/react-dist）也没命中，通常是安装被裁过或坏了——重装 @yunmiao/studymate 最省事。'
+      + '本包自带的那份（lib/export/react-dist）也没命中，通常是安装被裁过或坏了——重装 studymate-dsh 最省事。'
       + '也可以任选一条：在仓库里 `npm i -D react react-dom`（或 `npm i -g react react-dom`）、'
       + '或设 STUDYMATE_REACT_DIR=<装着 react 的目录>。'
       + `试过的位置：${tried.length === 0 ? '（一个候选都没有）' : tried.join('；')}`);

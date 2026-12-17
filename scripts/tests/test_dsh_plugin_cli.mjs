@@ -17,7 +17,7 @@ import { packEntry } from '../release/release.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const runtime = process.env.STUDYMATE_DSH_PACKAGE;
-const packageName = '@yunmiao/studymate';
+const packageName = 'studymate-dsh';
 const redact = value => String(value).replace(/https?:\/\/[^\s<>"')]+/g, '[url]');
 const runtimeVersion = directory => JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8')).version;
 const modern = directory => {
@@ -253,7 +253,7 @@ if (!runtime) {
     await f.web(0);
     if (!expected) {
       assert.match(redact(first.output), /0\.1\.7-alpha\.1\+/);
-      assert.match(redact(updated.output), /npx -y @yunmiao\/studymate@latest install/);
+      assert.match(redact(updated.output), /npx -y studymate-dsh@latest install/);
     }
   });
   test('npx remains the owner after native add; explicit migration enables native updates', { timeout: 180000 }, async t => {

@@ -143,7 +143,7 @@ test('答疑模式与学习模式并列：id/名/order 各自独立，插件行�
   assert.equal(manifest.exports['./qa-preset'], './bin/qa-preset.mjs');
   assert.ok(manifest.files.includes('preset/qa/**'), '发出去的包里必须带 preset/qa/**');
   assert.ok(rows.some(row => row.id === 'studymate-qa-tools'
-    && row.name === '@yunmiao/studymate/qa-preset'));
+    && row.name === 'studymate-dsh/qa-preset'));
 });
 
 test('学习模式那一侧的插件行没被这次改动碰到（两条预设各自独立）', () => {

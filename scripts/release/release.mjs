@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
 const REPOSITORY = 'Miaotofu01/Study-Mate';
-const PACKAGE = '@yunmiao/studymate';
+const PACKAGE = 'studymate-dsh';
 const REGISTRY = 'https://registry.npmjs.org/';
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const RELEASE_TAG = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?$/;

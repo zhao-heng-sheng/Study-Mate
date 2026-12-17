@@ -53,7 +53,7 @@ export function scopeNotesCss(source, namespace = NOTES_NAMESPACE) {
 /** Capture the legacy declaration locally, never monkey-patch the host loader/window.
  * Entry bundle: reading client + the lazy-notes controller. The notes module itself,
  * its scoped styles and fonts live in the client.notes.js chunk (see composeNotesChunk). */
-export function composeClient(readingSource, controllerSource, packageName = '@yunmiao/studymate') {
+export function composeClient(readingSource, controllerSource, packageName = 'studymate-dsh') {
   const declaration = /^window\.__ModuleLoader__\.load\(/gm;
   if ([...readingSource.matchAll(declaration)].length !== 1) throw new Error('Reading client must have exactly one loader declaration.');
   const captured = readingSource.replace(declaration, 'captureReading(');
@@ -64,7 +64,7 @@ export function composeClient(readingSource, controllerSource, packageName = '@y
  * validates the notes module shape at materialization, and applies the scoped stylesheet first.
  * chunkSource is the esbuild CJS output (a module.exports assignment), embedded inside the
  * factory body so its external require("react") calls resolve to the host require. */
-export function composeNotesChunk(chunkSource, style, packageName = '@yunmiao/studymate', chunkFile = 'client.notes.js') {
+export function composeNotesChunk(chunkSource, style, packageName = 'studymate-dsh', chunkFile = 'client.notes.js') {
   return `// StudyMate notes lazy chunk (${chunkFile}). Generated; edit the shared sources instead.\n(function(){'use strict';\nwindow.__ModuleLoader__.load({id:${JSON.stringify(packageName)},chunk:${JSON.stringify(chunkFile)},factory(require){\nconst module={exports:{}};const exports=module.exports;\n${chunkSource}\nconst notes=module.exports;\nif(!notes||typeof notes.apply!=='function'||['NativeMainPanel','LearningNotesTree','LearningNotesPanel'].some(key=>typeof notes[key]!=='function')||notes.CHAT_SLOT!=='studymate.notes.session')throw new Error('Invalid StudyMate notes chunk');\nreturn{NativeMainPanel:notes.NativeMainPanel,LearningNotesTree:notes.LearningNotesTree,LearningNotesPanel:notes.LearningNotesPanel,CHAT_SLOT:notes.CHAT_SLOT,apply(ctx){\nconst cleanups=[];\nctx.effect(()=>{const element=document.createElement('style');element.dataset.studymateNotes='client';element.textContent=${JSON.stringify(style)};document.head.appendChild(element);return()=>element.remove();},'StudyMate notes: scoped stylesheet');\nconst notesCleanup=notes.apply(ctx);if(typeof notesCleanup==='function')cleanups.push(notesCleanup);\nreturn()=>{for(const cleanup of cleanups.reverse())cleanup();};\n}};}});\n})();\n`;
 }
 

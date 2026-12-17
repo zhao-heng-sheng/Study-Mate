@@ -8,7 +8,7 @@ const HOST_GUIDE = `## OpenAI 宿主约定（导出时生成）
 - **引擎定位**：本文件位于 \`<root>/skills/<技能名>/SKILL.md\`；从实际文件路径定位包含 \`skills/\`、\`schemas/\`、\`templates/\`、\`docs/\` 的插件根目录，记为 \`<root>\`。插件目录只读，学习数据写入另一个可写工作区。所有相对的 schema、模板与文档路径均相对 \`<root>\`；参考文档里的旧宿主安装说明不参与本插件启动。
 - **加载协议**：正文说“加载某技能”时，用宿主文件读取工具读 \`<root>/skills/<技能名>/SKILL.md\`；不需要专门的技能调用工具。缺少文件读取能力时说明具体缺项，不声称已加载。所有角色的教学职责与文件归属保持不变。
 - **没有引擎脚本**：这个插件只有技能、schema、工作区数据骨架与文档，**不含任何校验器或生成器**（DSH 侧那九个 \`studymate_\` 原生工具在这里一个都调不到，Python 引擎也已退役）。正文里点名原生工具的地方，导出时已经换成下面那句**本宿主的做法**：按 \`<root>/schemas/*.schema.json\` 与技能里的格式要求逐项自查，并把自查结论如实报出。缺的能力如实说明，**不要假装调用过工具**，也不要凭空说“已通过校验”。
-- **导出**：学生的阅读体验全靠导出。课完（或学生要一份能离线看的）在 shell 里跑 \`npx -y @yunmiao/studymate@latest export\`——没有参数也能跑，产物落在 \`<LEARN_WORKSPACE>/export/\`，入口是 \`index.html\`。React 随包带，开箱即用（想换一份时设 \`STUDYMATE_REACT_DIR\`）。跑不了就如实说明缺什么，不要用别的写法假装导过。
+- **导出**：学生的阅读体验全靠导出。课完（或学生要一份能离线看的）在 shell 里跑 \`npx -y studymate-dsh@latest export\`——没有参数也能跑，产物落在 \`<LEARN_WORKSPACE>/export/\`，入口是 \`index.html\`。React 随包带，开箱即用（想换一份时设 \`STUDYMATE_REACT_DIR\`）。跑不了就如实说明缺什么，不要用别的写法假装导过。
 - **工作区**：总控传入的 \`<LEARN_WORKSPACE>\` 与 \`subject_path\` 必须是实际绝对路径；新会话按总控的“会话开场”恢复。不要把插件目录、缓存或未知的当前目录当作学习数据目录。角色不另选工作区。
 - **工具能力**：只使用宿主实际提供的提问、浏览、文件读写、图片查看、命令执行、委派与预览工具。提问工具不可用时总控用普通对话提问；角色把待问事项交给总控。检索不可用时记录未核验来源与 Gaps，不编造核验结果；图片不可取得时允许空图片库。文件或执行工具不可用时可以继续讨论，但具体生成、持久化与自查必须如实标为未完成。
 - **角色执行**：总控阶段的调度动作由总控执行（角色自己能派什么由各自规格决定，规格没写就不派）。有委派工具时按总控规范分工；没有委派工具时由总控按角色规格串行执行，每段读取对应规格，以“准备讲解/核对练习”等工作内容报告进度，完成产物与检查后才切回总控。不得假称启动了子 agent；串行执行仍保留正文→出题→原样搬运的顺序、题目唯一 owner 与档案归属，不能用总控身份随手改角色产物。
@@ -20,7 +20,7 @@ const HOST_GUIDE = `## OpenAI 宿主约定（导出时生成）
 
 const BOOTSTRAP = `0. **定位工作区与引擎**：按“OpenAI 宿主约定”从本技能文件定位 \`<root>\`。学习工作区按以下顺序选定并记为 \`<LEARN_WORKSPACE>\`：用户本次明确指定的目录 → 非空环境变量 \`STUDYMATE_WORKSPACE\` → 非空 \`LEARN_WORKSPACE\` → 用户显式设置的 \`STUDYMATE_CONFIG\` 配置中的 \`workspace\` → 当前任务/项目中已有的学习工作区（含 \`.learning/\`，或用户提供的已恢复学习档案）。配置的 \`root\` 不覆盖本插件根目录；配置不存在或无效时报告具体问题，不悄悄改用别处的数据。只有用户明确要求复用旧 DSH 工作区时才读取其指定的旧配置；没有 DSH 配置不影响启动。
    - **首次初始化**：已有明确的工作区路径时直接在该目录初始化；尚未选定时，在当前宿主已授权的可写项目/数据目录中建 \`StudyMate/\` 并设为工作区（已有同名目录先检查并复用，避免覆盖）。路径不得位于插件根目录或插件缓存。若宿主没有给出可写位置，只询问保存位置，其他学习目标盘问可以继续。在选定的工作区创建 \`.learning/subjects/\`，仅在缺失时从 \`<root>/templates/MEMORY.yaml\` 复制为 \`.learning/MEMORY.yaml\`；保留已有科目与记忆。向学生说明实际保存位置。
-   - **执行准备**：分配本会话的 \`<STUDYMATE_SCRATCH>\`；本插件不含引擎脚本，校验按“OpenAI 宿主约定”逐项自查，导出用 \`npx -y @yunmiao/studymate@latest export\`。检查当前宿主的持久化能力；临时沙箱遵守“展示与持续保存”。不要求安装其他聊天宿主或运行旧安装脚本。`;
+   - **执行准备**：分配本会话的 \`<STUDYMATE_SCRATCH>\`；本插件不含引擎脚本，校验按“OpenAI 宿主约定”逐项自查，导出用 \`npx -y studymate-dsh@latest export\`。检查当前宿主的持久化能力；临时沙箱遵守“展示与持续保存”。不要求安装其他聊天宿主或运行旧安装脚本。`;
 
 function replaceRequired(text, pattern, replacement, name) {
   if (!pattern.test(text)) throw new Error(`OpenAI skill adaptation needs updating: ${name}`);
@@ -57,7 +57,7 @@ function adaptController(body) {
     '- **会话可以在任意目录启动**：学习数据全在配置好的学习工作区里，按「OpenAI 宿主约定」选定并记作 `<LEARN_WORKSPACE>`，不在会话目录里另建临时工作区。',
     'controller workspace bullet');
   result = replaceRequired(result, /^- \*\*机械步骤归工具\*\*[^\n]+/m,
-    '- **机械步骤归宿主做法**：本宿主没有原生工具，也没有引擎脚本；按「OpenAI 宿主约定」逐项自查并把结论如实报出（不假装调用过工具、不凭空说“已通过校验”），导出用 `npx -y @yunmiao/studymate@latest export`。',
+    '- **机械步骤归宿主做法**：本宿主没有原生工具，也没有引擎脚本；按「OpenAI 宿主约定」逐项自查并把结论如实报出（不假装调用过工具、不凭空说“已通过校验”），导出用 `npx -y studymate-dsh@latest export`。',
     'controller mechanics bullet');
   result = replaceRequired(result, /^1\. \*\*加载 `record-keeping` 并读状态\*\*[^\n]+/m,
     '1. **加载交互与档案协议并恢复**：先读本技能 `references/codex-interaction.md` 与 `record-keeping`；读 `<LEARN_WORKSPACE>/.learning/interaction.json` 恢复断点（首次没有这个文件是正常的），结合共享记忆、学习进度与最近的学习记录恢复。先处理本次消息中的回答、纠正或续学意图，不能一律重跑开场菜单。', 'controller recovery');

@@ -4,7 +4,7 @@ StudyMate 的 Google Antigravity 版本是面向 Antigravity 架构的原生多�
 
 - **学习工作流**：主智能体（学习总控）+ 5 个专属后台子智能体，按「资料 → 采图 → 大纲 → 课件 → 题库/实验」推进。
 - **StudyMate Reader 侧栏面板**：插件自带一个原生 Sidecar 阅读端，在 Antigravity 侧栏打开 `sidecar://studymate/reader/` 就能读课件、作答、标注、记笔记与跑实验。它读写的就是同一个学习工作区，与 DSH 阅读端是同一份渲染代码与数据层。
-- **离线导出（补充）**：没有 Antigravity 的机器、或想存档时，用 `npx -y @yunmiao/studymate@latest export` 导一份自包含静态页面。
+- **离线导出（补充）**：没有 Antigravity 的机器、或想存档时，用 `npx -y studymate-dsh@latest export` 导一份自包含静态页面。
 
 ---
 
@@ -56,7 +56,7 @@ flowchart TD
 ### 方式一：一条命令构建并安装（推荐）
 
 ```bash
-npx -y @yunmiao/studymate@latest build-antigravity --install
+npx -y studymate-dsh@latest build-antigravity --install
 ```
 
 在 StudyMate 仓库里工作时等价于：
@@ -93,7 +93,7 @@ npm run build:antigravity
 （Python 引擎随 #83 退役）。校验按技能里的自查清单逐项核对。
 
 - **阅读端**：随插件发货，不需要另装什么。React 在构建期已被封进 `vendor/`；只有当产物里 `vendor/` 被删掉、且这台机器确实没有 React 时，`/vendor/*` 路由才会返回 404 `react-missing`（面板会提示怎么补）。
-- **离线导出**：要一份能离线看的，在 `run_command` 里跑 `npx -y @yunmiao/studymate@latest export`——那条命令要 Node；React 随包带（想换一份时设 `STUDYMATE_REACT_DIR`）。
+- **离线导出**：要一份能离线看的，在 `run_command` 里跑 `npx -y studymate-dsh@latest export`——那条命令要 Node；React 随包带（想换一份时设 `STUDYMATE_REACT_DIR`）。
 
 ---
 
@@ -157,7 +157,7 @@ npm run build:antigravity
 没有 Antigravity 的机器、或想把某一版课程存档时，跑：
 
 ```sh
-npx -y @yunmiao/studymate@latest export
+npx -y studymate-dsh@latest export
 ```
 
 工作区按 `--workspace` → `$LEARN_WORKSPACE` → `~/.dsh/studymate-config.yaml` 里的 `workspace` → `~/StudyMate` 的顺序定位，通常什么都不用带。产物落在 `<学习工作区>/export/`：

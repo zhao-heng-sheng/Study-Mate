@@ -76,9 +76,9 @@ test('两个无头宿主适配层都为点名的工具留了等价落点', () =>
       assert.ok(landing, `${host} 适配层没有 ${tool} 的落点（源技能点名了它）`);
       // 无头宿主**没有引擎脚本**（Python 引擎随 #83 退役）：落点只能是一句**本宿主做得到的
       // 做法**——不能是空话、不能把工具名抄一遍、也不能假装有一条命令。唯一例外是导出那条
-      // Node CLI（`npx -y @yunmiao/studymate@latest export`），它真的能跑。
+      // Node CLI（`npx -y studymate-dsh@latest export`），它真的能跑。
       if (landing.startsWith('npx ')) {
-        assert.match(landing, /^npx -y @yunmiao\/studymate@latest export/,
+        assert.match(landing, /^npx -y studymate-dsh@latest export/,
           `${host} 的 ${tool} 落点写的不是那条导出命令：${landing}`);
       } else {
         assert.ok(landing.length >= 8 && !/studymate_/.test(landing) && !/python3/.test(landing),

@@ -292,7 +292,7 @@ function requireSubjectDir(subject: string): string {
   const workspace = resolveWorkspace();
   if (workspace === '') {
     throw new Error('读不了这个域：没找到学习工作区——`~/.dsh/studymate-config.yaml` 里没有 '
-      + 'workspace。先跑一次 npx @yunmiao/studymate install。');
+      + 'workspace。先跑一次 npx studymate-dsh install。');
   }
   if (subject === '' || subject.includes('/') || subject.includes('\\') || subject.includes('..')) {
     throw new Error(`科目名「${subject}」不合法：它就是 subjects/ 下那个目录名，不能为空、不能带分隔符或 ..`);
@@ -415,7 +415,7 @@ export function createWorkspaceVault(): Vault {
     const current = facts();
     if (current.path === '') {
       throw new Error(`读不了「${domain}」域：没找到学习工作区——${current.configFile} 里没有 `
-        + 'workspace。先跑一次 npx @yunmiao/studymate install。');
+        + 'workspace。先跑一次 npx studymate-dsh install。');
     }
     return current.path;
   };
@@ -458,7 +458,7 @@ export function createWorkspaceVault(): Vault {
     if (workspace === '') {
       throw new PathViolationError({
         basename: base,
-        why: '还没有配置学习工作区，先跑一次 npx @yunmiao/studymate install',
+        why: '还没有配置学习工作区，先跑一次 npx studymate-dsh install',
       });
     }
     const resolved = path.isAbsolute(target)

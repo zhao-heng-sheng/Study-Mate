@@ -319,8 +319,8 @@ test('default install manages learning and disables only the selected StudyMate 
   fs.mkdirSync(path.dirname(f.patch), { recursive: true });
   const original = '# unrelated plugin\n- id: keep\n  disabled: false\n';
   const manifest = path.join(path.dirname(f.patch), 'package.json');
-  const manifestText = JSON.stringify({ dependencies: { '@yunmiao/studymate': '0.1.3' },
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@yunmiao/studymate'] } } });
+  const manifestText = JSON.stringify({ dependencies: { 'studymate-dsh': '0.1.3' },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', 'studymate-dsh'] } } });
   fs.writeFileSync(manifest, manifestText);
   for (const version of ['0.1.7-alpha.1', '0.1.5-rc.2']) {
     f.version(version);
@@ -330,7 +330,7 @@ test('default install manages learning and disables only the selected StudyMate 
     const rows = f.yaml(f.patch);
     assert.deepEqual(rows[0], { id: 'keep', disabled: false });
     const guard = rows.find(row => row.id === 'studymate');
-    assert.deepEqual(guard, { id: 'studymate', name: '@yunmiao/studymate', disabled: true });
+    assert.deepEqual(guard, { id: 'studymate', name: 'studymate-dsh', disabled: true });
     const declarations = rows.flatMap(row => row.insert || []).filter(row => row.config?.id === 'learning');
     assert.equal(declarations.length, version === '0.1.7-alpha.1' ? 1 : 0);
     assert.equal(fs.readFileSync(manifest, 'utf8'), manifestText);
@@ -344,9 +344,9 @@ test('default install manages learning and disables only the selected StudyMate 
 
 /** 档位里「已经装好的那份插件」：安装器按它的版本号判世代（看得见版本才谈得上交给它）。 */
 function installedBundle(profile, version) {
-  const dir = path.join(profile, 'node_modules', '@yunmiao', 'studymate');
+  const dir = path.join(profile, 'node_modules', 'studymate-dsh');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: '@yunmiao/studymate', version }));
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'studymate-dsh', version }));
 }
 
 const ownVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
@@ -357,8 +357,8 @@ function profileSelecting(f, version) {
   fs.mkdirSync(profile, { recursive: true });
   if (version !== null) installedBundle(profile, version);
   fs.writeFileSync(path.join(profile, 'package.json'), JSON.stringify({
-    dependencies: { '@yunmiao/studymate': version === null ? '*' : 'link:../repo' },
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@yunmiao/studymate'] } },
+    dependencies: { 'studymate-dsh': version === null ? '*' : 'link:../repo' },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', 'studymate-dsh'] } },
   }));
 }
 
@@ -388,7 +388,7 @@ test('档位里是旧一代的插件时：安装器接管——停用那条入�
   assert.equal(result.status, 0, result.stderr + result.stdout);
   const rows = f.yaml(f.patch);
   assert.deepEqual(rows.find(row => row.id === 'studymate'),
-    { id: 'studymate', name: '@yunmiao/studymate', disabled: true }, '不认识新契约的旧插件不该被执行');
+    { id: 'studymate', name: 'studymate-dsh', disabled: true }, '不认识新契约的旧插件不该被执行');
   const declarations = rows.flatMap(row => row.insert || []).filter(row => row.config?.id === 'learning');
   assert.equal(declarations.length, 1, '接管时要写学习模式那一条声明行');
 });
@@ -397,11 +397,11 @@ test('声明式安装只声明「学习模式」：答疑模式的取课件工�
   const f = fixture(t);
   f.version('0.2.0-rc.2');
   const declared = () => f.yaml(f.patch).flatMap(row => row.insert || []).map(row => row.config.id);
-  // 档位里没有这个包（`npx install` 的常态）：答疑模式的工具行 `@yunmiao/studymate/qa-preset`
+  // 档位里没有这个包（`npx install` 的常态）：答疑模式的工具行 `studymate-dsh/qa-preset`
   // 解析不到，宿主会把「有一行起不来」判成整条预设 broken——所以那条预设根本不该声明。
   assert.equal(f.install('--workspace', path.join(f.dir, 'workspace')).status, 0);
   assert.deepEqual(declared(), ['learning']);
-  assert.equal(fs.readFileSync(f.patch, 'utf8').includes('@yunmiao/studymate/qa-preset'), false,
+  assert.equal(fs.readFileSync(f.patch, 'utf8').includes('studymate-dsh/qa-preset'), false,
     '档位里解析不到的行不该写进去');
   // 档位里那份插件是旧一代、安装器接管时同理：只声明学习模式。
   profileSelecting(f, '0.1.3');
@@ -431,8 +431,8 @@ test('explicit native switch records ownership and removes registration without 
   const original = '# my other plugin\n- id: unrelated\n  disabled: true\n';
   fs.writeFileSync(f.patch, original);
   const manifest = path.join(path.dirname(f.patch), 'package.json');
-  const manifestText = JSON.stringify({ dependencies: { '@yunmiao/studymate': '0.1.3' },
-    dsh: { profile: { bundles: ['@yunmiao/studymate'] } } });
+  const manifestText = JSON.stringify({ dependencies: { 'studymate-dsh': '0.1.3' },
+    dsh: { profile: { bundles: ['studymate-dsh'] } } });
   fs.writeFileSync(manifest, manifestText);
   const lockfile = path.join(path.dirname(f.patch), 'pnpm-lock.yaml');
   fs.writeFileSync(lockfile, '# existing package manager lock\n');
@@ -468,7 +468,7 @@ test('native switch refuses unsupported hosts, missing bundles and invalid modes
   assert.notEqual(f.install('--mode', 'native').status, 0);
   checkUnchanged();
   const manifest = path.join(path.dirname(f.patch), 'package.json');
-  fs.writeFileSync(manifest, JSON.stringify({ dsh: { profile: { bundles: ['@yunmiao/studymate'] } } }));
+  fs.writeFileSync(manifest, JSON.stringify({ dsh: { profile: { bundles: ['studymate-dsh'] } } }));
   f.version('0.1.6-alpha.2');
   const unsupported = f.install('--mode', 'native');
   assert.notEqual(unsupported.status, 0);
@@ -496,7 +496,7 @@ function staleStandaloneWithPlugin(f, bundles) {
 
 test('插件已接管的 profile：陈旧的 standalone 记录不再挡住原生加载（#348）', t => {
   const f = fixture(t);
-  const { workspace } = staleStandaloneWithPlugin(f, ['@deepseek-ai/dsh-base', '@yunmiao/studymate']);
+  const { workspace } = staleStandaloneWithPlugin(f, ['@deepseek-ai/dsh-base', 'studymate-dsh']);
   const out = installPayload({ native: true, profile: 'desktop', dshHome: f.env.DSH_HOME });
   assert.equal(out.registration.config.id, 'learning');
   assert.equal(out.registration.qaConfig.id, 'qa');
@@ -520,7 +520,7 @@ test('没有 bundle 的机器：原生加载照旧被安装器守卫挡住（#34
 
 test('预设注册失败时工作区目录照样建出来（#348）', t => {
   const f = fixture(t);
-  const { profileDir, workspace } = staleStandaloneWithPlugin(f, ['@yunmiao/studymate']);
+  const { profileDir, workspace } = staleStandaloneWithPlugin(f, ['studymate-dsh']);
   fs.writeFileSync(path.join(profileDir, 'cordis.patch.yml'), 'not: [valid');
   assert.throws(() => installPayload({ native: true, profile: 'desktop', dshHome: f.env.DSH_HOME }),
     /cordis\.patch\.yml/);

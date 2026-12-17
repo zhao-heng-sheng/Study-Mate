@@ -50,7 +50,7 @@ test('bootstrap initializes a separate workspace without requiring legacy config
 test('无头侧不留引擎脚本命令：正文里的原生工具名换成可照做的做法', () => {
   for (const [name, content] of adapted) {
     // 引擎脚本随 #83 退役：导出稿里**一处命令都不该有**——落点要么是本宿主做得到的
-    // 具体做法，要么是 Node CLI（`npx -y @yunmiao/studymate@latest export`）。
+    // 具体做法，要么是 Node CLI（`npx -y studymate-dsh@latest export`）。
     // 「每个点名的工具都有落点」由 test_skill_contracts.mjs 逐条对账。
     assert.doesNotMatch(content, /python3/, `${name}: 导出稿里不该再有 python3`);
     assert.doesNotMatch(content, /scripts\/[\w-]+\.py/, `${name}: 导出稿里不该再有引擎脚本文件名`);
@@ -66,7 +66,7 @@ test('无头侧不留引擎脚本命令：正文里的原生工具名换成可�
   assert.match(adapted.get('curriculum-designer'), /按 `<root>\/schemas\/curriculum\.schema\.json` 与 `progress\.schema\.json` 逐项自查/);
   assert.match(adapted.get('learning-system'), /按「OpenAI 宿主约定」逐项自查并把结论如实报出/);
   // 阅读体验全靠导出：这条命令必须写在宿主约定里，且是**没有参数也能跑**的那一条。
-  assert.match(adapted.get('learning-system'), /npx -y @yunmiao\/studymate@latest export/);
+  assert.match(adapted.get('learning-system'), /npx -y studymate-dsh@latest export/);
 });
 
 test('DSH 侧技能正文不再自己跑引擎脚本（脚本只留给无头降级表）', () => {

@@ -17,7 +17,7 @@
          技能；别的技能（例如用户自己的 grill 系列）住在那儿不算泄漏；
      二、入方向——学习预设显式声明技能目录，且那份声明落在包内（宿主默认不扫的位置）；
    三、工具与面板——**工具**的注册面自 #138 起在「学习模式」预设作用域里（预设载荷自己那条
-          `@yunmiao/studymate/learning-preset` 行），profile 根上一个都不留，所以别的预设的
+          `studymate-dsh/learning-preset` 行），profile 根上一个都不留，所以别的预设的
           会话看不见它们；**面板与 slot** 仍由 `package.json` 的 `dsh.client` 在**包级**声明
           （宿主没有「按预设注册面板」的接口）——那一半偏离留着，结论与去向写在
           `docs/规范/工程约束.md` §二「技能与工具的可见边界」。 */
@@ -303,7 +303,7 @@ test('预设里少了技能目录占位符就装不上（搬家没把这条守�
 test('工具的注册面在「学习模式」预设里，profile 根上一个都不留（#138）', async () => {
   // 这条以前钉的是相反的现状：`registerStudyMate` 那九个学习工具落在**插件所在的 profile 根**
   // ctx 上，同一个 profile 里任何会话（含宿主内置的 standard）都看得见它们（#87 的已知偏离）。
-  // #138 把工具的注册面收进了预设载荷自己那条插件行（`@yunmiao/studymate/learning-preset`），
+  // #138 把工具的注册面收进了预设载荷自己那条插件行（`studymate-dsh/learning-preset`），
   // 所以判据翻面：**profile 根上不再碰 tools 服务**，而那批名字由预设作用域里那条行注册。
   // 面板/slot 仍在包级声明（宿主没有「按预设注册面板」的接口）——那一半偏离留着。
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'studymate-visibility-'));
@@ -358,7 +358,7 @@ test('工具的注册面在「学习模式」预设里，profile 根上一个都
   const learning = presets.find(config => config.id === 'learning');
   assert.ok(learning, '学习模式预设要注册得上');
   const toolRows = (learning.plugins ?? [])
-    .filter(row => row.name === '@yunmiao/studymate/learning-preset')
+    .filter(row => row.name === 'studymate-dsh/learning-preset')
     .map(row => row.id);
   assert.deepEqual(toolRows, ['studymate-tools'], '学习模式预设要挂上那条工具面行');
 

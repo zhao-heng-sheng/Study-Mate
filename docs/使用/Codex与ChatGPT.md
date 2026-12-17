@@ -32,7 +32,7 @@ StudyMate 的 OpenAI 版本是一个技能插件：包含总控 `learning-system
 Codex 可通过 `$` 选择技能，ChatGPT 可通过 `@` 选择；以客户端列表中的实际技能名称为准。后续说「继续上次的科目」「考考我」或「这里没懂」即可。技能调用方式见 [OpenAI：Skills & Plugins](https://learn.chatgpt.com/docs/skills-and-plugins)。
 
 总控会在工作区恢复进度、生成课程大纲与课件内容文件。**Codex 侧没有阅读端**：学生的阅读体验靠
-**导出**——课完跑一次 `npx -y @yunmiao/studymate@latest export`，产物落在 `<工作区>/export/`，
+**导出**——课完跑一次 `npx -y studymate-dsh@latest export`，产物落在 `<工作区>/export/`，
 入口是 `index.html`（样式、公式、图片、题目都在里面，`file://` 打开即可）。学习数据应整体保留，
 包括隐藏的 `.learning/` 目录；插件升级与学习数据分开管理。
 
@@ -82,7 +82,7 @@ Codex / ChatGPT Work 这一侧没有 DSH 的阅读端，**学生的阅读体验�
 流程约定：**一课做完（内容与题库都校验通过）就导一份**，命令没有参数也能跑：
 
 ```sh
-npx -y @yunmiao/studymate export
+npx -y studymate-dsh export
 ```
 
 工作区按 `--workspace` → `$LEARN_WORKSPACE` → `~/.dsh/studymate-config.yaml` → 当前目录 的顺序定位。

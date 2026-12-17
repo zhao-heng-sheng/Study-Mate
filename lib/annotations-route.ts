@@ -54,7 +54,7 @@ interface RouteContext {
 }
 
 /** 没找到工作区时给的话与 library / attempts 路由同一句：学生照这句话就能自救。 */
-const NO_WORKSPACE = '没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。先跑一次 npx @yunmiao/studymate install。';
+const NO_WORKSPACE = '没找到学习工作区：~/.dsh/studymate-config.yaml 里没有 workspace。先跑一次 npx studymate-dsh install。';
 
 /**
  * 把标注写入端点挂到插件上。

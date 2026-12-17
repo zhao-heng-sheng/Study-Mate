@@ -37,26 +37,26 @@
 - web端
 
 ```bash
-dsh plugin --profile web add @yunmiao/studymate
+dsh plugin --profile web add studymate-dsh
 ```
 
 - 桌面端
   
 ```bash
-dsh plugin --profile desktop add @yunmiao/studymate
+dsh plugin --profile desktop add studymate-dsh
 ```
 #### 更新
 
 - web端
 
 ```bash
-dsh plugin --profile web update @yunmiao/studymate@latest
+dsh plugin --profile web update studymate-dsh@latest
 ```
 
 - 桌面端
   
 ```bash
-dsh plugin --profile desktop update @yunmiao/studymate@latest
+dsh plugin --profile desktop update studymate-dsh@latest
 ```
 - **第一次学习**：新建会话时选「学习模式」，说一句「我想学 [某个科目]」。学习数据直接写进配置好的学习工作区（暂存模式已删，没有"收尾问落点再搬一次"这一步）。
 - **还没想好学什么**：在学习对话里说「我不知道学什么，帮我选方向」，可选探索后再决定是否开课；已有明确科目或恢复学习直接走原流程。
@@ -76,10 +76,10 @@ dsh plugin --profile desktop update @yunmiao/studymate@latest
 一条命令构建并安装：
 
 ```bash
-npx -y @yunmiao/studymate@latest build-antigravity --install
+npx -y studymate-dsh@latest build-antigravity --install
 ```
 
-装好后 Antigravity 侧栏多出一个原生 **StudyMate Reader** 面板（`sidecar://studymate/reader/`）：读课件、作答判分、划选标注、记笔记、跑实验都在这里，读写的是同一个学习工作区。没有 Antigravity 的机器仍可用 `npx -y @yunmiao/studymate@latest export` 导一份离线静态页面。
+装好后 Antigravity 侧栏多出一个原生 **StudyMate Reader** 面板（`sidecar://studymate/reader/`）：读课件、作答判分、划选标注、记笔记、跑实验都在这里，读写的是同一个学习工作区。没有 Antigravity 的机器仍可用 `npx -y studymate-dsh@latest export` 导一份离线静态页面。
 
 在仓库里工作时也可以用 `npm run build:antigravity` 构建 ZIP 包手动导入（详见 [Antigravity 说明](docs/使用/Antigravity.md)）。
 
@@ -108,7 +108,7 @@ StudyMate 是一套**数学/计算机学习工作流、SKILL 与 DSH 插件**，
 
 <img src="docs/images/preview-lesson.png" width="640" alt="课件示例">
 
-阅读端就是产出本身：课件页由阅读端实时渲染，公式、配图、题目都在里面；需要一份能离线打开的副本时走导出（`npx -y @yunmiao/studymate export`，产物在 `<工作区>/export/`）。仓库里**不再入库示例工作区**——测试用的科目现造现弃（[ADR-0009](docs/adr/0009-示例与生成产物不再入库.md)），示例截图见上面的预览图。
+阅读端就是产出本身：课件页由阅读端实时渲染，公式、配图、题目都在里面；需要一份能离线打开的副本时走导出（`npx -y studymate-dsh export`，产物在 `<工作区>/export/`）。仓库里**不再入库示例工作区**——测试用的科目现造现弃（[ADR-0009](docs/adr/0009-示例与生成产物不再入库.md)），示例截图见上面的预览图。
 
 
 ## 用法示例
@@ -139,7 +139,7 @@ npm test
 目录树、每个目录干什么、哪个文件归谁维护，见[工程约束](docs/规范/工程约束.md) §二 目录与规则归属
 与[文件归属](docs/规范/文件归属.md)——两处各有唯一出处，这里不再抄一份。
 
-DSH 侧就是**一个插件包**（`@yunmiao/studymate`）：Host 半注册原生工具与阅读端数据路由，Client 半是阅读端本体；预设与工作区配置由安装器写。学习数据默认位于独立的 `~/StudyMate`，无需保留源码仓库；详见 [安装说明](docs/使用/安装.md)。
+DSH 侧就是**一个插件包**（`studymate-dsh`）：Host 半注册原生工具与阅读端数据路由，Client 半是阅读端本体；预设与工作区配置由安装器写。学习数据默认位于独立的 `~/StudyMate`，无需保留源码仓库；详见 [安装说明](docs/使用/安装.md)。
 
 学习工作区里面长什么样（科目文件夹、课件、lab、档案、课型与题型），见 [使用说明 §六](docs/使用/使用说明.md#六学习数据存在哪)。
 
@@ -150,7 +150,7 @@ DSH 侧就是**一个插件包**（`@yunmiao/studymate`）：Host 半注册原�
 <details>
 <summary><b>装完看不到课件页</b></summary>
 
-课件由**阅读端实时渲染**，不再预生成 HTML（页面模板已随 #83 退役）。在 DSH 里新建会话选「学习模式」，从侧边栏切到阅读端即可。要一份能离线打开的，跑 `npx -y @yunmiao/studymate export`，产物在 `<工作区>/export/`。
+课件由**阅读端实时渲染**，不再预生成 HTML（页面模板已随 #83 退役）。在 DSH 里新建会话选「学习模式」，从侧边栏切到阅读端即可。要一份能离线打开的，跑 `npx -y studymate-dsh export`，产物在 `<工作区>/export/`。
 </details>
 
 <details>

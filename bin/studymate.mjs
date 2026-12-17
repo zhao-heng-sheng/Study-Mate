@@ -19,9 +19,9 @@ const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const metadata = JSON.parse(fs.readFileSync(path.join(source, 'package.json'), 'utf8'));
 const help = `StudyMate ${metadata.version}
 
-在 DSH 中装插件（推荐）：dsh plugin --profile <档位> add @yunmiao/studymate
+在 DSH 中装插件（推荐）：dsh plugin --profile <档位> add studymate-dsh
 本安装器只装「引擎材料 + 学习模式那一条声明」：0.1.7-alpha.1 以下的 DSH，或要指定学习工作区时用
-npx -y @yunmiao/studymate@latest install
+npx -y studymate-dsh@latest install
 Codex / ChatGPT Work：下载并导入最新插件 ZIP：
 https://github.com/Miaotofu01/Study-Mate/releases/latest/download/studymate-openai.zip
 
@@ -277,7 +277,7 @@ function copyPayload(destination) {
  * Which directory acts as the engine (`config.root`) for an install.
  *
  * 原生插件加载（native）下，已安装的包自身就是引擎：它就在
- * `~/.dsh/profiles/<profile>/node_modules/@yunmiao/studymate`，package.json 的 `files`
+ * `~/.dsh/profiles/<profile>/node_modules/studymate-dsh`，package.json 的 `files`
  * 已经带了 `templates/`、`schemas/`、`docs/`、`preset/skills`，所以再拷一份源码树到
  * `~/.dsh/studymate/engine/` 只是**同一份包的第二份副本**——两份会各自过期。
  *
@@ -365,7 +365,7 @@ export function installPayload({ workspaceArg, profile, version, desktop = false
   if (native && !pluginOwnsProfile && (installedMode === 'standalone' ||
       installedMode !== 'native' && fs.existsSync(preset))) {
     throw new Error('学习模式仍由安装器管理；如需切换，请运行 ' +
-      `npx -y @yunmiao/studymate@latest install --mode native --profile ${profile} 后重启 DSH。`);
+      `npx -y studymate-dsh@latest install --mode native --profile ${profile} 后重启 DSH。`);
   }
   const managedDirectories = native ? [engine] : [engine, preset];
   for (const parent of managedDirectories.map(directory => path.dirname(directory))) {
@@ -433,7 +433,7 @@ export function installPayload({ workspaceArg, profile, version, desktop = false
     };
     const stagedPreset = path.join(staging, 'learning');
     stagePreset('learning', stagedPreset, '学习模式');
-    // 答疑模式**只在原生安装时注册**（#204）：它的取课件工具行（`@yunmiao/studymate/qa-preset`）
+    // 答疑模式**只在原生安装时注册**（#204）：它的取课件工具行（`studymate-dsh/qa-preset`）
     // 要包在档位里才解析得到，而声明式安装不把包放进档位——宿主把「有一行起不来」判成整条预设
     // broken（`lib/preset.ts` 给学习模式那条行写的是同一个理），而那条路本来也没有答疑面板。
     const bundled = native || mode === 'native';

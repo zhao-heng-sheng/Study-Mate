@@ -67,7 +67,7 @@ test('导出件里没有引擎脚本：只剩宿主做得到的做法与 Node CL
     }
   }
   // 导出是唯一要跑的命令，且必须是**没有参数也能跑**的那一条。
-  assert.match(AGY_HOST_GUIDE, /npx -y @yunmiao\/studymate@latest export/);
+  assert.match(AGY_HOST_GUIDE, /npx -y studymate-dsh@latest export/);
 });
 
 test('generated agents declare the host frontmatter and stay complete', () => {

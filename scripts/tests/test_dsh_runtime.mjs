@@ -46,7 +46,7 @@ const modern = version => atLeastRelease(version, 1, 7);
    这一段验的是三件事，报告里也照这个口径写：
 
      1. 插件在真 DSH 里加载后，「学习模式」预设里那条工具面行
-        （`@yunmiao/studymate/learning-preset`）把九个 `studymate_*` 工具注册进**预设作用域**：
+        （`studymate-dsh/learning-preset`）把九个 `studymate_*` 工具注册进**预设作用域**：
         在那条行自己的 `ctx.tools` 上按名字查得到，而且模型侧投影里只有一句话说明（没有参数表）；
         同时**反证**——profile 根上一个都不留（#138 之前它们全在 profile 根上，别的预设也看得见）；
         **读法必须带 scope**：`get(name, scope)` / `schemas(scope)`，省略 scope 读的是全局视图
@@ -589,7 +589,7 @@ async function probe() {
     let presetTools;
     let presetScope;
 
-    const nativeEntries = [...app.ctx.loader.entries()].filter(entry => entry.options.name === '@yunmiao/studymate');
+    const nativeEntries = [...app.ctx.loader.entries()].filter(entry => entry.options.name === 'studymate-dsh');
     assert.equal(nativeEntries.length, fresh ? 0 : 1, 'Only native installations should have a native entry');
     const downgraded = process.env.STUDYMATE_RUNTIME_SCENARIO === 'downgraded';
     const migrated = downgraded || process.env.STUDYMATE_RUNTIME_SCENARIO === 'migrated';
@@ -631,8 +631,8 @@ async function probe() {
         // 而一行起不来会让整条预设 broken（真 DSH 里验过）。所以按插件是否真的加载来判。
         if (nativeEntries.length === 1 && !nativeEntries[0].disabled) {
           const toolsEntry = [...mounts[0].tree.entries()]
-            .find(entry => entry.options.name === '@yunmiao/studymate/learning-preset');
-          assert.ok(toolsEntry, '「学习模式」预设里要有那条工具面行（@yunmiao/studymate/learning-preset）');
+            .find(entry => entry.options.name === 'studymate-dsh/learning-preset');
+          assert.ok(toolsEntry, '「学习模式」预设里要有那条工具面行（studymate-dsh/learning-preset）');
           assert.equal(toolsEntry.fiber?.state, 2, '那条工具面行要 Active');
           presetTools = toolsEntry.fiber?.ctx?.get?.('tools');
           // 那条行自己的 scope：`view(scope)` 把「全局层 + 链上每个祖先层 + own」合起来看，
@@ -650,8 +650,8 @@ async function probe() {
         // 模型看到的那份正是 `schemas(agent)`，由下面 probeNativeTools 建起来的那条会话给。
         if (nativeEntries.length === 1 && !nativeEntries[0].disabled) {
           const toolsRow = compositions[0].rows
-            .find(row => row.moduleName === '@yunmiao/studymate/learning-preset');
-          assert.ok(toolsRow, '「学习模式」预设里要有那条工具面行（@yunmiao/studymate/learning-preset）');
+            .find(row => row.moduleName === 'studymate-dsh/learning-preset');
+          assert.ok(toolsRow, '「学习模式」预设里要有那条工具面行（studymate-dsh/learning-preset）');
           assert.equal(toolsRow.fiberState, 2, '那条工具面行要 Active');
         }
       }
@@ -713,12 +713,12 @@ function fixture(t, scenario, profileName = 'web') {
     XDG_CONFIG_HOME: path.join(home, '.config'), XDG_CACHE_HOME: path.join(home, '.cache'),
     DSH_TELEMETRY_DISABLED: '1', STUDYMATE_DSH_PACKAGE: path.resolve(runtime), STUDYMATE_RUNTIME_SCENARIO: scenario,
     STUDYMATE_RUNTIME_PROFILE: profileName });
-  const installed = path.join(profile, 'node_modules/@yunmiao/studymate');
+  const installed = path.join(profile, 'node_modules/studymate-dsh');
   if (scenario !== 'fresh') fs.mkdirSync(path.dirname(installed), { recursive: true });
   if (scenario === 'native') fs.symlinkSync(project, installed, process.platform === 'win32' ? 'junction' : 'dir');
   else if (scenario !== 'fresh') {
     fs.mkdirSync(path.join(installed, 'bin'), { recursive: true });
-    fs.writeFileSync(path.join(installed, 'package.json'), JSON.stringify({ name: '@yunmiao/studymate', version: '0.1.3',
+    fs.writeFileSync(path.join(installed, 'package.json'), JSON.stringify({ name: 'studymate-dsh', version: '0.1.3',
       exports: { '.': './bin/dsh-plugin.mjs' }, dsh: { bundle: { patch: './cordis.patch.yml' } } }));
     fs.copyFileSync(path.join(project, 'cordis.patch.yml'), path.join(installed, 'cordis.patch.yml'));
     // A 0.1.3 entry which must never run after the installer takes ownership.
@@ -727,10 +727,10 @@ function fixture(t, scenario, profileName = 'web') {
   }
   const manifest = path.join(profile, 'package.json');
   if (scenario !== 'fresh' || profileName === 'desktop') fs.writeFileSync(manifest, JSON.stringify({ name: 'studymate-test-profile', private: true,
-    dependencies: scenario === 'fresh' ? {} : { '@yunmiao/studymate': scenario === 'native'
+    dependencies: scenario === 'fresh' ? {} : { 'studymate-dsh': scenario === 'native'
       ? JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8')).version : '0.1.3' },
     dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app',
-      ...(scenario === 'fresh' ? [] : ['@yunmiao/studymate'])] } } }, null, 2));
+      ...(scenario === 'fresh' ? [] : ['studymate-dsh'])] } } }, null, 2));
   const patch = path.join(profile, 'cordis.patch.yml');
   const unrelatedPatch = '# Existing unrelated plugin\n- insert:\n  - id: unrelated-disabled\n    name: "@local/not-installed"\n    disabled: true\n';
   fs.writeFileSync(patch, unrelatedPatch);

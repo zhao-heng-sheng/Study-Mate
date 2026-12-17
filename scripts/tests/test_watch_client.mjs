@@ -97,7 +97,7 @@ function materialize(context) {
   };
   vm.runInNewContext(source, vm.createContext(sandbox), { filename: 'lib/client.js' });
   assert.ok(registration, 'lib/client.js 要通过 window.__ModuleLoader__.load 登记');
-  assert.equal(registration.id, '@yunmiao/studymate');
+  assert.equal(registration.id, 'studymate-dsh');
   const runtime = hooksRuntime();
   registration.factory((name) => {
     assert.equal(name, 'react', `只该 require 冻结模块表里的 react，实际要了 ${name}`);

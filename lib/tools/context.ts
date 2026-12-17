@@ -318,7 +318,7 @@ export function workspaceContextTool(ctx: ServiceReader): StudyToolSpec {
           memory: { file: '', present: false, markdown: '' },
           capabilities,
           notes: [facts.path === ''
-            ? `还没配置学习工作区：${facts.configFile} 里没有 workspace——先跑一次 npx @yunmiao/studymate install。`
+            ? `还没配置学习工作区：${facts.configFile} 里没有 workspace——先跑一次 npx studymate-dsh install。`
             : `工作区 ${facts.path} 里还没有 .learning/subjects/——还没有科目，先建一个。`],
         };
       }
